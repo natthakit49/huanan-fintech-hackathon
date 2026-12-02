@@ -1,0 +1,74 @@
+/* Shared styles — 華南說真話 demo. System CJK fonts only, no downloads, no CDN. */
+
+:root {
+  --red: #C62828;
+  --green: #2E7D32;
+  --gray: #616161;
+  --text: #212121;
+  --bg: #FFFFFF;
+  --line: #E0E0E0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.c-red { color: var(--red); }
+.c-green { color: var(--green); }
+.c-gray { color: var(--gray); }
+.bg-red { background: var(--red); color: #fff; }
+.bg-green { background: var(--green); color: #fff; }
+.bg-gray { background: var(--gray); color: #fff; }
+
+/* 模擬資料 tag — must appear on every screen (R1.8) */
+.sim-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--gray);
+  border-radius: 4px;
+  color: var(--gray);
+  background: #fff;
+}
+.sim-tag-corner { position: absolute; top: 8px; right: 8px; z-index: 10; }
+
+/* 真話卡 table */
+.truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 18px;
+}
+.truth-table th, .truth-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.truth-table th { font-weight: 700; background: #F5F5F5; }
+.truth-table tr.CONTRADICTED, .truth-table tr.RED_FLAG { color: var(--red); font-weight: 700; }
+.truth-table tr.UNVERIFIABLE { color: var(--gray); }
+.truth-table tr.CONFIRMED { color: var(--green); }
+.truth-table tr.CONTRADICTED td:first-child,
+.truth-table tr.RED_FLAG td:first-child { border-left: 6px solid var(--red); }
+.truth-table tr.UNVERIFIABLE td:first-child { border-left: 6px solid var(--gray); }
+.truth-table tr.CONFIRMED td:first-child { border-left: 6px solid var(--green); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--gray);
+}
+.badge.CONTRADICTED, .badge.RED_FLAG, .badge.red { background: var(--red); }
+.badge.UNVERIFIABLE, .badge.gray { background: var(--gray); }
+.badge.CONFIRMED, .badge.green { background: var(--green); }

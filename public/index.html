@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華南說真話 Demo</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { background: #ECEFF1; height: 100vh; overflow: hidden; }
+  .stage { display: flex; height: 100vh; }
+  .left { flex: 1 1 50%; min-width: 0; position: relative; padding: 8px; }
+  .right { flex: 1 1 50%; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+  iframe { border: 0; background: #fff; }
+  #staff { width: 100%; height: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .phone {
+    width: 410px; height: 864px; padding: 10px; background: #111;
+    border-radius: 40px; box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    flex: none;
+  }
+  #app { width: 390px; height: 844px; border-radius: 30px; display: block; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="left"><iframe id="staff" src="staff.html" title="員工端"></iframe></div>
+    <div class="right"><div class="phone"><iframe id="app" src="app.html" title="手機 App" width="390" height="844"></iframe></div></div>
+  </div>
+</body>
+</html>

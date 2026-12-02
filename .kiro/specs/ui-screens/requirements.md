@@ -3,7 +3,7 @@
 Owner: **Kiro** (driven by a teammate). Backend is DONE and tested (`npm run smoke`, 16/16). Do not change `server.js` or `lib/` — if the API is missing something, write it in `NOTES-for-backend.md` instead.
 
 ## R1 Phone app page `public/app.html`
-1. Phone frame 390×844 on the right half of a laptop screen; zoom-friendly (readable from 1.5 m at 125%). Traditional Chinese only, Noto Sans TC from `public/fonts/` (no CDN).
+1. Phone frame 390×844 on the right half of a laptop screen; zoom-friendly (readable from 1.5 m at 125%). Traditional Chinese only, system font stack `"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` (no font download, no CDN).
 2. Polls `GET /api/app/state?customer_id=C001` every 1 s.
 3. Home screen when `screen=NONE`: Hua Nan-style home (generic bank look — **no real Hua Nan logo**), plus button 「華南有打給我嗎？」 which can only lead to RED or GRAY, never GREEN.
 4. A visible toggle 「通話中」 (simulated call state) that calls `POST /api/device/call-state {customer_id, in_call}`. Label it 模擬 (simulated).

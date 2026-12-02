@@ -1,0 +1,17 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create `public/shared.css` (colours, local Noto Sans TC @font-face, 真話卡 table styles) and `public/index.html` showing `staff.html` (left) and `app.html` (right, 390×844 phone frame) side by side. _R1.1, R1.8_": [
+      {
+        "executionId": "d3c9de9d-90d9-4cee-bb0f-cb766dfd7e90",
+        "chatSessionId": "sess_3a1dfcdd-6d90-4ec7-9eee-1a96c7b63ec6",
+        "timestamp": 1796245449550
+      },
+      {
+        "executionId": "d3c9de9d-90d9-4cee-bb0f-cb766dfd7e90",
+        "chatSessionId": "sess_3a1dfcdd-6d90-4ec7-9eee-1a96c7b63ec6",
+        "timestamp": 1796245557774
+      }
+    ]
+  }
+}

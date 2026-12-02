@@ -8,7 +8,7 @@ public/
   staff.html    console (left)     — plain HTML + <script src="staff.js">
   staff.js
   shared.css    colours, fonts, 真話卡 table
-  fonts/        NotoSansTC-Regular.woff2, NotoSansTC-Bold.woff2 (download once, commit)
+  (no fonts/ folder — use system font stack "Microsoft JhengHei", "PingFang TC", sans-serif)
   index.html    two iframes side by side: staff.html | app.html  (the demo page)
 ```
 Server already serves `public/` statically: `npm start` → http://localhost:3000/index.html

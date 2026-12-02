@@ -3,7 +3,7 @@
 Before starting: `npm install` then `npm start`, open http://localhost:3000/api/health to confirm the backend runs.
 After each task: open http://localhost:3000/index.html and check it in the browser before moving on. Commit after each task.
 
-- [ ] 1. Create `public/shared.css` (colours, local Noto Sans TC @font-face, 真話卡 table styles) and `public/index.html` showing `staff.html` (left) and `app.html` (right, 390×844 phone frame) side by side. _R1.1, R1.8_
+- [x] 1. Create `public/shared.css` (colours, local Noto Sans TC @font-face, 真話卡 table styles) and `public/index.html` showing `staff.html` (left) and `app.html` (right, 390×844 phone frame) side by side. _R1.1, R1.8_
 - [ ] 2. `public/app.html` + `app.js`: polling `GET /api/app/state` every 1 s; home screen (NONE) with 「華南有打給我嗎？」 and the 通話中 toggle (`POST /api/device/call-state`). _R1.2–R1.4_
 - [ ] 3. RED interstitial with exact copy from design doc §5, call-back buttons, and [他說他是…] [他要我…] button sheets loaded from `GET /api/x30/buttons`. _R1.5, R2.1–R2.2_
 - [ ] 4. 真話卡 component rendering `POST /api/x30` (buttons) rows with verdict colours and the badge. _R2.3, R3_

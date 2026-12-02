@@ -6,7 +6,7 @@ inclusion: always
 ## Stack (keep it this simple)
 - Node 20+ (machine has Node 26) + Express, **single `server.js`**. Plain HTML/CSS/JS in `public/` — **no React, no build step**.
 - Mock DB: JSON files in `data/` loaded into memory; `POST /api/reset` restores them.
-- Polling every 1 s (no websockets). Embed Noto Sans TC font locally (no CDN).
+- Polling every 1 s (no websockets). Fonts: use the system font stack `"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif` — the demo laptop is Windows, so 微軟正黑體 is always available offline. **Do not download fonts or anything else from the internet** (no Invoke-RestMethod / curl / CDN).
 - Two pages side by side on one laptop: `public/staff.html` (console) and `public/app.html` (phone frame 390×844).
 
 ## Planned layout
