@@ -11,4 +11,4 @@ After each task: open http://localhost:3000/index.html and check it in the brows
 - [x] 6. `public/staff.html` + `staff.js`: 撥出/掛斷 with big spoken code, health status, 重設 Demo. _R6.1, R6.2, R6.4, R6.5_
 - [x] 7. Free-text X30 box (`live:true`) with spinner. _R4_
 - [x] 8. (P1) SMS triggers on console + 模擬簡訊 preview in phone + hold screen. _R5, R6.3_
-- [ ] 9. Polish: 125% zoom readability, 模擬 labels everywhere, check every string against design doc §5.
+- [x] 9. Polish: 125% zoom readability, 模擬 labels everywhere, check every string against design doc §5.

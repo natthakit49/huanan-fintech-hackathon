@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -6,15 +6,15 @@
 <title>華南說真話 Demo</title>
 <link rel="stylesheet" href="shared.css">
 <style>
-  body { background: #ECEFF1; height: 100vh; overflow: hidden; }
-  .stage { display: flex; height: 100vh; }
+  body { background: #e7e7e9; min-height: 100vh; overflow: auto; }
+  .stage { display: flex; height: 100vh; min-height: 884px; }
   .left { flex: 1 1 50%; min-width: 0; position: relative; padding: 8px; }
   .right { flex: 1 1 50%; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
   iframe { border: 0; background: #fff; }
-  #staff { width: 100%; height: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  #staff { width: 100%; height: 100%; border-radius: 16px; border: 1px solid rgba(23,23,23,.08); }
   .phone {
     width: 410px; height: 864px; padding: 10px; background: #111;
-    border-radius: 40px; box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    border-radius: 40px; box-shadow: 0 8px 24px rgba(0,0,0,.18);
     flex: none;
   }
   #app { width: 390px; height: 844px; border-radius: 30px; display: block; }
@@ -27,3 +27,4 @@
   </div>
 </body>
 </html>
+

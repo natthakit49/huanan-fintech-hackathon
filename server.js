@@ -103,7 +103,7 @@ app.get('/api/app/state', (req, res) => {
   } else if (d.in_call) {
     screen = 'RED';
   }
-  res.json({ screen, in_call: d.in_call, ...body, hold: hold || null, server_time: now() });
+  res.json({ screen, in_call: d.in_call, ...body, hold: hold || null, epoch: store.meta.epoch });
 });
 
 // ---------- 真話卡 (X30) ----------

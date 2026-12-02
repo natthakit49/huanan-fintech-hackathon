@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -6,68 +6,91 @@
 <title>手機 App</title>
 <link rel="stylesheet" href="shared.css">
 <style>
+  /* Phone screens. Type stays large on purpose: the reader is 72. Weights 400/500/600 only, 4px grid. */
   html, body { width: 390px; height: 844px; overflow: hidden; }
-  body { font-size: 20px; position: relative; background: #F2F4F7; }
-  #screen { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; }
-  .sim-tag-corner { top: 10px; right: 10px; }
+  body { font-size: 20px; position: relative; background: var(--page); }
+  #screen { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; overflow-wrap: anywhere; }
+  .sim-tag-corner { top: 12px; right: 12px; }
 
-  .topbar { background: #1F4E79; color: #fff; padding: 36px 20px 16px; font-size: 24px; font-weight: 700; }
-  .topbar small { display: block; font-size: 16px; font-weight: 400; opacity: .9; }
+  /* home */
+  .topbar { background: var(--accent); color: #fff; padding: 40px 20px 20px; font-size: 24px; font-weight: 600; line-height: 1.3; }
+  .topbar small { display: block; margin-top: 4px; font-size: 18px; font-weight: 400; color: rgba(255,255,255,.8); }
   .content { padding: 16px; flex: 1; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-  .card .label { font-size: 18px; color: #424242; }
-  .card .amount { font-size: 28px; font-weight: 700; margin-top: 4px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 6px; text-align: center; font-size: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 12px; }
+  .card .label { font-size: 18px; color: var(--text-2); }
+  .card .amount { font-size: 32px; font-weight: 500; line-height: 1.2; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 8px; text-align: center; font-size: 20px; color: var(--text); }
 
-  .btn { display: block; width: 100%; font: inherit; font-size: 20px; font-weight: 700; padding: 16px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; margin-top: 10px; }
-  .btn-primary { background: #1F4E79; color: #fff; }
-  .btn-light { background: #fff; color: #1F4E79; border-color: #1F4E79; }
+  /* buttons: one height, one radius, touch-sized */
+  .btn { display: block; width: 100%; min-height: 56px; font: inherit; font-size: 20px; font-weight: 600; padding: 12px 16px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; margin-top: 8px; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-light { background: var(--card); color: var(--accent); border-color: var(--line-strong); }
   .btn-white { background: #fff; color: var(--text); }
-  .btn-outline-white { background: transparent; color: #fff; border-color: #fff; }
+  .btn-outline-white { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+  .btn-outline-white:hover { background: rgba(255,255,255,.08); }
 
-  .sim-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFF8E1; border: 1px dashed #F9A825; border-radius: 12px; padding: 12px 16px; font-size: 20px; }
-  .sim-toggle input { width: 28px; height: 28px; }
+  /* demo-only control: reads as a setting row, labelled 模擬 */
+  .sim-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 18px; color: var(--text-2); }
+  .sim-toggle input { width: 28px; height: 28px; accent-color: var(--accent); }
 
-  .full { padding: 56px 20px 20px; flex: 1; display: flex; flex-direction: column; }
-  .full h1 { font-size: 26px; margin: 0 0 12px; line-height: 1.4; }
-  .full p { margin: 0 0 12px; }
-  .full .spacer { flex: 1; }
-  .full .sim-tag { border-color: #fff; }
-  .dial { margin-top: 12px; padding: 12px; background: rgba(0,0,0,.25); border-radius: 8px; font-size: 20px; }
-  .full .ask { font-size: 22px; font-weight: 700; margin: 18px 0 0; }
+  /* full-screen verdict screens (RED / GREEN / GRAY / HOLD) */
+  .full { padding: 56px 20px 24px; flex: 1; display: flex; flex-direction: column; }
+  .full h1 { font-size: 26px; font-weight: 600; margin: 0 0 16px; line-height: 1.4; }
+  .full p { margin: 0 0 12px; line-height: 1.6; }
+  .full .spacer { flex: 1; min-height: 16px; }
+  .dial { margin-top: 12px; padding: 12px 16px; background: rgba(0,0,0,.2); border-radius: 12px; font-size: 20px; }
+  .full .ask { font-size: 20px; font-weight: 500; margin: 24px 0 0; }
   .ask-row .btn { margin-top: 8px; }
+
+  /* bottom sheet */
   .sheet-wrap { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; }
-  .sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
-  .sheet { position: relative; background: #fff; color: var(--text); border-radius: 16px 16px 0 0; padding: 18px 16px 20px; max-height: 80%; overflow-y: auto; }
-  .sheet h2 { font-size: 24px; margin: 0 0 8px; }
-  .sheet .sheet-opt { background: #F2F4F7; border-color: #BDBDBD; }
-  .truth-card { background: #fff; color: var(--text); border-radius: 12px; padding: 10px; margin-top: 14px; }
-  .truth-card .truth-table { font-size: 18px; }
-  .truth-card .truth-table th, .truth-card .truth-table td { padding: 8px 6px; }
-  .truth-card .badge-row { margin-top: 10px; }
-  .truth-card .badge { font-size: 18px; }
-  .free-box { margin-top: 16px; }
-  .free-box label { display: block; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-  .free-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 20px; line-height: 1.4; padding: 10px; border-radius: 12px; border: 2px solid #fff; color: var(--text); background: #fff; resize: none; }
-  .free-box .free-hint { margin-top: 8px; font-size: 20px; }
-  .free-box .btn:disabled { opacity: .6; cursor: default; }
-  .truth-card.loading { display: flex; align-items: center; gap: 12px; font-size: 20px; padding: 16px; }
-  .spinner { width: 28px; height: 28px; flex: none; border: 4px solid #BDBDBD; border-top-color: #1F4E79; border-radius: 50%; animation: spin .8s linear infinite; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+  .sheet { position: relative; background: var(--card); color: var(--text); border-radius: 20px 20px 0 0; padding: 20px 16px 24px; max-height: 80%; overflow-y: auto; animation: rise .3s var(--ease); }
+  .sheet h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+  .sheet .sheet-opt { background: var(--raised); border-color: var(--line); color: var(--text); font-weight: 500; }
+
+  /* 真話卡 — the moment */
+  .truth-card { background: var(--card); color: var(--text); border-radius: 16px; padding: 4px 4px 12px; margin-top: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .truth-card .truth-table { font-size: 18px; table-layout: fixed; overflow-wrap: anywhere; }
+  .truth-card .truth-table th, .truth-card .truth-table td { padding: 12px 8px; }
+  .truth-card .truth-table th:nth-child(1) { width: 32%; }
+  .truth-card .truth-table th:nth-child(3) { width: 26%; }
+  .truth-card .badge-row { margin: 4px 12px 0; text-align: right; }
+  .truth-card .badge { font-size: 14px; }
+  .truth-card.loading { display: flex; align-items: center; gap: 12px; font-size: 20px; padding: 16px 20px; }
+  .spinner { width: 24px; height: 24px; flex: none; border: 3px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .push-stage { flex: 1; background: #F2F4F7; padding: 44px 12px 0; }
-  .push-banner { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); border-left: 8px solid var(--green); font-size: 20px; font-weight: 700; animation: pushin .3s ease-out; }
-  .push-banner .sim-tag { float: right; font-size: 14px; }
-  .push-banner .push-title { font-size: 18px; color: #424242; font-weight: 400; }
-  .code-label { font-size: 20px; margin-top: 6px; }
-  .big-code { font-size: 72px; font-weight: 700; letter-spacing: 8px; line-height: 1.2; background: #fff; color: var(--green); border-radius: 12px; text-align: center; padding: 10px 0; margin: 6px 0 16px; }
-  @keyframes pushin { from { transform: translateY(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .sms-banner { position: absolute; top: 40px; left: 10px; right: 10px; z-index: 30; background: #fff; color: var(--text); border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.35); border-left: 8px solid #F9A825; font-size: 20px; animation: pushin .3s ease-out; }
-  .sms-banner .sim-tag { float: right; font-size: 14px; }
-  .sms-banner .sms-from { font-size: 18px; color: #424242; }
-  .sms-banner .sms-text { margin-top: 4px; line-height: 1.4; word-break: break-all; }
-  .sms-banner .sms-app { margin-top: 8px; font-size: 18px; color: #424242; }
-  .footer-rule { text-align: center; font-size: 18px; color: #424242; padding: 8px 16px 16px; }
+
+  /* free-text check */
+  .free-box { margin-top: 24px; }
+  .free-box label { display: block; font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+  .free-box textarea { width: 100%; font: inherit; font-size: 20px; line-height: 1.5; padding: 12px; border-radius: 12px; border: 2px solid transparent; color: var(--text); background: #fff; resize: none; }
+  .free-box textarea:focus { outline: none; border-color: var(--accent); }
+  .free-box .free-hint { margin-top: 8px; font-size: 18px; }
+  .free-box .btn:disabled { opacity: .6; cursor: default; }
+
+  /* GREEN: push + spoken code */
+  .push-stage { flex: 1; background: var(--page); padding: 48px 12px 0; }
+  .push-banner { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.12); font-size: 20px; font-weight: 600; animation: rise .3s var(--ease); }
+  .push-banner .sim-tag { float: right; }
+  .push-banner .push-title { font-size: 16px; color: var(--muted); font-weight: 400; margin-bottom: 4px; }
+  .push-banner .push-title::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; }
+  .code-label { font-size: 20px; margin-top: 8px; }
+  .big-code { font-size: 80px; font-weight: 600; letter-spacing: 12px; line-height: 1.1; background: #fff; color: var(--green); border-radius: 16px; text-align: center; padding: 16px 0 16px 12px; margin: 8px 0 16px; }
+
+  /* simulated SMS notification */
+  .sms-banner { position: absolute; top: 44px; left: 12px; right: 12px; z-index: 30; background: var(--card); color: var(--text); border-radius: 20px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 20px; }
+  .sms-banner.enter { animation: rise .3s var(--ease); }
+  .sms-banner .sim-tag { float: right; }
+  .sms-banner .sms-from { font-size: 16px; color: var(--muted); }
+  .sms-banner .sms-text { margin-top: 4px; line-height: 1.5; word-break: break-all; }
+  .sms-banner .sms-app { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; color: var(--text-2); }
+
+  .footer-rule { text-align: center; font-size: 18px; line-height: 1.6; color: var(--text-2); padding: 16px 16px 24px; }
+  @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -76,3 +99,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+

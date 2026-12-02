@@ -61,7 +61,7 @@
     return el('div', { class: 'home' }, [
       el('div', { class: 'topbar' }, [
         '華南行動銀行',
-        el('small', { text: '陳阿嬤，您好' })
+        el('small', { text: '帳戶總覽' })
       ]),
       el('div', { class: 'content' }, [
         el('div', { class: 'card' }, [
@@ -75,11 +75,11 @@
           el('div', { class: 'tile', text: '繳費' })
         ]),
         el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: '華南有打給我嗎？', onclick: askDidCall }),
-        el('label', { class: 'sim-toggle', style: 'margin-top:14px' }, [
+        el('label', { class: 'sim-toggle', style: 'margin-top:16px' }, [
           el('span', { text: '通話中（模擬）' }),
           toggle
         ]),
-        el('div', { class: 'footer-rule', style: 'margin-top:10px', text: '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。' })
+        el('div', { class: 'footer-rule', style: 'margin-top:8px', text: '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。' })
       ])
     ]);
   }
@@ -209,7 +209,7 @@
       return el('tr', { class: String(r.verdict || '') }, [
         el('td', { text: r.said || '' }),
         el('td', { text: r.bank || '—' }),
-        el('td', { text: r.label || '' })
+        el('td', {}, [el('span', { class: 'stamp', text: r.label || '' })])
       ]);
     });
     return el('div', { class: 'truth-card' }, [
@@ -303,7 +303,8 @@
       el('p', { text: '來電事由：' + (s.purpose || '') }),
       el('div', { class: 'code-label', text: '確認碼' }),
       el('div', { class: 'big-code', id: 'green-code', text: String(s.code == null ? '' : s.code) }),
-      el('p', { text: '請『他唸給您聽』。您不用唸任何號碼給任何人。他唸不出來？直接掛斷。' }),
+      el('p', { text: '請「他唸給您聽」。您不用唸任何號碼給任何人。' }),
+      el('p', { text: '他唸不出來？直接掛斷。' }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
       el('button', { class: 'btn btn-white', id: 'btn-green-hangup', type: 'button', text: '掛斷，改打華南客服',
@@ -323,13 +324,16 @@
     CARD_BIND_WALLET: '綁定新手機', TRANSFER_OVER_LIMIT: '大額轉帳', ADD_PAYEE: '新增約定帳戶',
     NEW_DEVICE_LOGIN: '新裝置登入', CHANGE_PHONE: '變更手機號碼'
   };
+  var lastEpoch = null;
   var sms = null;           // {sms_text, chars, segments, app_text, held, action_label, action_code}
   var smsShown = false;
+  var smsFresh = false;
 
   function loadSms(raw) {
     try { sms = raw ? JSON.parse(raw) : null; } catch (e) { sms = null; }
     if (sms && !sms.sms_text) sms = null;
     smsShown = !!sms;
+    smsFresh = smsShown; // play the entrance once, not on every re-render
     lastKey = '';
     render();
   }
@@ -340,7 +344,9 @@
 
   function smsBanner() {
     if (!sms || !smsShown) return null;
-    return el('div', { class: 'sms-banner', id: 'sms-banner', role: 'alert' }, [
+    var cls = smsFresh ? 'sms-banner enter' : 'sms-banner';
+    smsFresh = false;
+    return el('div', { class: cls, id: 'sms-banner', role: 'alert' }, [
       el('span', { class: 'sim-tag', text: '模擬簡訊' }),
       el('div', { class: 'sms-from', text: '簡訊' }),
       el('div', { class: 'sms-text', text: sms.sms_text }),
@@ -418,6 +424,13 @@
   function poll() {
     if (toggleBusy) return Promise.resolve();
     return fetchState().then(function (s) {
+      // 重設 Demo on the console bumps epoch: drop every bit of local demo state, incl. the SMS in localStorage.
+      if (lastEpoch !== null && s.epoch !== lastEpoch) {
+        try { localStorage.removeItem(SMS_KEY); } catch (e) {}
+        sms = null; smsShown = false; greenBannerDone = false;
+        goHome();
+      }
+      lastEpoch = s.epoch;
       if (s.screen !== 'NONE') override = null;
       server = s;
       trackGreen();
@@ -435,4 +448,5 @@
   poll();
   setInterval(poll, POLL_MS);
 })();
+
 
