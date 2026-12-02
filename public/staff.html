@@ -20,6 +20,9 @@
   #code-box { display: none; margin-top: 16px; text-align: center; }
   #code-label { font-size: 18px; color: var(--gray); }
   #code { font-size: 96px; font-weight: 800; letter-spacing: 12px; line-height: 1.2; }
+  .btn-sms { background: #1F4E79; font-size: 18px; padding: 10px 16px; }
+  #sms-info { margin-top: 12px; font-size: 18px; word-break: break-all; }
+  #sms-info .counter { font-weight: 700; }
   #msg { margin-top: 8px; min-height: 1.5em; }
 </style>
 </head>
@@ -40,6 +43,15 @@
       <div id="code"></div>
     </div>
     <div id="msg" class="c-red"></div>
+  </div>
+
+  <div class="panel">
+    <div>詐騙簡訊情境（模擬）</div>
+    <div class="row" style="margin-top:12px">
+      <button id="btn-sms-transfer" class="btn-sms">觸發簡訊：轉帳 NT$29,985</button>
+      <button id="btn-sms-wallet" class="btn-sms">觸發簡訊：綁定 Apple Pay</button>
+    </div>
+    <div id="sms-info"></div>
   </div>
 
   <div class="row"><button id="btn-reset">重設 Demo</button></div>

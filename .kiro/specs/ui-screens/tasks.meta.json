@@ -79,6 +79,18 @@
         "chatSessionId": "sess_0136ef5d-b8b4-4614-a395-a31d6d7db6e5",
         "timestamp": 1796246421585
       }
+    ],
+    "8. (P1) SMS triggers on console + 模擬簡訊 preview in phone + hold screen. _R5, R6.3_": [
+      {
+        "executionId": "f6e5c9f3-9157-4b29-925f-84b14a661afd",
+        "chatSessionId": "sess_92ddde1e-f750-43cb-8c8e-32da25a36236",
+        "timestamp": 1796246538746
+      },
+      {
+        "executionId": "f6e5c9f3-9157-4b29-925f-84b14a661afd",
+        "chatSessionId": "sess_92ddde1e-f750-43cb-8c8e-32da25a36236",
+        "timestamp": 1796246621648
+      }
     ]
   }
 }

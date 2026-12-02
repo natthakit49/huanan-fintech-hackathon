@@ -317,12 +317,62 @@
     return card.rows.every(function (r) { return r.verdict === 'UNVERIFIABLE'; });
   }
 
+  // ---------- 模擬簡訊 (R5): staff console publishes the otp response via localStorage ----------
+  var SMS_KEY = 'huanan_sms';
+  var ACTION_LABEL = { // fallback only; sms.action_label from the otp response wins
+    CARD_BIND_WALLET: '綁定新手機', TRANSFER_OVER_LIMIT: '大額轉帳', ADD_PAYEE: '新增約定帳戶',
+    NEW_DEVICE_LOGIN: '新裝置登入', CHANGE_PHONE: '變更手機號碼'
+  };
+  var sms = null;           // {sms_text, chars, segments, app_text, held, action_label, action_code}
+  var smsShown = false;
+
+  function loadSms(raw) {
+    try { sms = raw ? JSON.parse(raw) : null; } catch (e) { sms = null; }
+    if (sms && !sms.sms_text) sms = null;
+    smsShown = !!sms;
+    lastKey = '';
+    render();
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === SMS_KEY) loadSms(e.newValue);
+  });
+  try { loadSms(localStorage.getItem(SMS_KEY)); } catch (e) {}
+
+  function smsBanner() {
+    if (!sms || !smsShown) return null;
+    return el('div', { class: 'sms-banner', id: 'sms-banner', role: 'alert' }, [
+      el('span', { class: 'sim-tag', text: '模擬簡訊' }),
+      el('div', { class: 'sms-from', text: '簡訊' }),
+      el('div', { class: 'sms-text', text: sms.sms_text }),
+      sms.app_text ? el('div', { class: 'sms-app', text: sms.app_text }) : null,
+      el('button', { class: 'btn btn-light', type: 'button', text: '關閉',
+        onclick: function () { smsShown = false; lastKey = ''; render(); } })
+    ]);
+  }
+
+  function holdScreen(s) {
+    var h = s.hold || {};
+    var label = (sms && sms.action_label) || ACTION_LABEL[h.action_code] || '這項操作';
+    return el('div', { class: 'full bg-red', id: 'hold-screen' }, [
+      el('h1', { text: '這筆「' + label + '」已暫停 30 分鐘。' }),
+      el('p', { text: '因為您正在通話中，而華南沒有人在跟您通話。' }),
+      el('p', { text: '如果是您本人要操作，請掛斷後打給華南解除。' }),
+      el('div', { class: 'spacer' }),
+      dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
+      el('button', { class: 'btn btn-white', type: 'button', text: '掛斷，打給華南確認',
+        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: '打 165 反詐騙',
+        onclick: function () { simDial('撥打 165（模擬）'); } })
+    ]);
+  }
+
   // State machine registry: screen name -> renderer.
   var SCREENS = {
     NONE: homeScreen,
     GRAY: grayScreen,
     RED: redScreen,
-    GREEN: greenScreen
+    GREEN: greenScreen,
+    HOLD: holdScreen
   };
 
   // ---------- actions ----------
@@ -347,6 +397,7 @@
   // ---------- render / poll ----------
   function currentScreen() {
     // Local GRAY override only applies while the server has nothing to show.
+    if (server.screen === 'RED' && server.hold) return 'HOLD'; // hold overrides RED
     if (override && server.screen === 'NONE') return override;
     if (server.screen === 'RED' && !cardLoading && cardAllUnverifiable()) return 'GRAY';
     return server.screen || 'NONE';
@@ -354,12 +405,14 @@
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint]);
+    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
     root.textContent = '';
     root.appendChild(make(server));
+    var banner = smsBanner();
+    if (banner) root.appendChild(banner);
   }
 
   function poll() {

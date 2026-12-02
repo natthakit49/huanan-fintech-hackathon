@@ -57,9 +57,35 @@
       .then(function () {
         return api("POST", "/api/device/call-state", { customer_id: CUSTOMER, in_call: false });
       })
-      .then(function () { callId = null; showCall(false); msg("已重設（模擬）"); $("msg").className = "c-green"; })
+      .then(function () {
+        try { localStorage.removeItem("huanan_sms"); } catch (e) {}
+        $("sms-info").textContent = "";
+        callId = null; showCall(false); msg("已重設（模擬）"); $("msg").className = "c-green"; })
       .catch(function (e) { $("msg").className = "c-red"; msg("重設失敗：" + e.message); });
   };
+
+  // ---------- SMS triggers (R6.3) ----------
+  // The phone (app.html, same origin iframe) learns about the SMS through localStorage 'storage' events.
+  function triggerSms(action_code, params) {
+    msg("");
+    api("POST", "/api/otp/request", { customer_id: CUSTOMER, action_code: action_code, params: params })
+      .then(function (r) {
+        r.action_code = action_code;
+        try { localStorage.setItem("huanan_sms", JSON.stringify(r)); } catch (e) {}
+        $("sms-info").innerHTML = "";
+        var c = document.createElement("div");
+        c.className = "counter";
+        c.textContent = r.chars + " 字 / " + r.segments + " 則簡訊" + (r.held ? "（已暫停：通話中且無華南來電）" : "");
+        var t = document.createElement("div");
+        t.textContent = r.sms_text;
+        $("sms-info").appendChild(c);
+        $("sms-info").appendChild(t);
+      })
+      .catch(function (e) { $("msg").className = "c-red"; msg("觸發簡訊失敗：" + e.message); });
+  }
+
+  $("btn-sms-transfer").onclick = function () { triggerSms("TRANSFER_OVER_LIMIT", { amount: 29985 }); };
+  $("btn-sms-wallet").onclick = function () { triggerSms("CARD_BIND_WALLET", { wallet: "Apple Pay" }); };
 
   showCall(false);
   loadHealth();
