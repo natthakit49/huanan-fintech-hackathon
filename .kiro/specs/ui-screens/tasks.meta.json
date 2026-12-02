@@ -36,6 +36,18 @@
         "chatSessionId": "sess_330807cb-f7b5-43bd-a6b0-597cef707d85",
         "timestamp": 1796245877857
       }
+    ],
+    "4. 真話卡 component rendering `POST /api/x30` (buttons) rows with verdict colours and the badge. _R2.3, R3_": [
+      {
+        "executionId": "6f00fde5-e7a8-4f8b-99cb-e9d2536bb756",
+        "chatSessionId": "sess_18ee9247-4fa4-43fa-a5c4-8ae9a98a31b8",
+        "timestamp": 1796245935652
+      },
+      {
+        "executionId": "6f00fde5-e7a8-4f8b-99cb-e9d2536bb756",
+        "chatSessionId": "sess_18ee9247-4fa4-43fa-a5c4-8ae9a98a31b8",
+        "timestamp": 1796245996603
+      }
     ]
   }
 }

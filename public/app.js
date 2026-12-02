@@ -1,4 +1,4 @@
-/* Phone app state machine — 華南說真話 demo (simulated data only).
+﻿/* Phone app state machine — 華南說真話 demo (simulated data only).
  * poll /api/app/state every 1 s; render by screen name.
  * Later tasks: register RED / GREEN renderers in SCREENS (and extend GRAY). */
 (function () {
@@ -22,9 +22,13 @@
       else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), attrs[k]);
       else n.setAttribute(k, attrs[k]);
     });
-    (children || []).forEach(function (c) {
-      if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
-    });
+    (function add(list) {
+      list.forEach(function (c) {
+        if (c == null || c === false) return;
+        if (Array.isArray(c)) return add(c); // allow nested arrays (e.g. callButtons())
+        n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+    })(children || []);
     return n;
   }
 
@@ -100,7 +104,10 @@
   // ---------- RED interstitial (copy: screen-copy.md / design doc §5) ----------
   var buttonsData = null;   // GET /api/x30/buttons
   var sheet = null;         // null | 'who' | 'wants'
-  var picked = { who: null, wants: null }; // chosen button ids (真話卡 rendering = task 4)
+  var picked = { who: null, wants: null }; // chosen button ids
+  var card = null;          // last POST /api/x30 response
+  var cardLoading = false;
+  var cardSeq = 0;
 
   function loadButtons() {
     if (buttonsData) return;
@@ -115,9 +122,14 @@
     sheet = null;
     lastKey = '';
     var ids = [picked.who, picked.wants].filter(Boolean);
+    var seq = ++cardSeq;
+    card = null;
+    if (!ids.length) { render(); return; }
+    cardLoading = true;
     api('POST', '/api/x30', { customer_id: CUSTOMER_ID, buttons: ids })
-      .then(function (r) { window.PhoneApp.lastX30 = r; })
-      .catch(function () {});
+      .then(function (r) { if (seq !== cardSeq) return; card = r && r.rows ? r : { error: true }; })
+      .catch(function () { if (seq === cardSeq) card = { error: true }; })
+      .then(function () { if (seq !== cardSeq) return; cardLoading = false; window.PhoneApp.lastX30 = card; lastKey = ''; render(); });
     render();
   }
 
@@ -146,26 +158,58 @@
     return it ? it.label : null;
   }
 
+  function truthCard() {
+    if (cardLoading) return el('div', { class: 'truth-card' }, [el('p', { text: '查詢中…' })]);
+    if (!card) return null;
+    if (card.error) return el('div', { class: 'truth-card' }, [el('p', { text: '暫時無法查詢。請直接掛斷，打給華南確認。' })]);
+    var rows = (card.rows || []).map(function (r) {
+      return el('tr', { class: String(r.verdict || '') }, [
+        el('td', { text: r.said || '' }),
+        el('td', { text: r.bank || '—' }),
+        el('td', { text: r.label || '' })
+      ]);
+    });
+    return el('div', { class: 'truth-card' }, [
+      el('table', { class: 'truth-table' }, [
+        el('thead', {}, [el('tr', {}, [
+          el('th', { text: '他說' }), el('th', { text: '華南看到' }), el('th', { text: '結果' })
+        ])]),
+        el('tbody', {}, rows)
+      ]),
+      card.badge ? el('div', { class: 'badge-row' }, [el('span', { class: 'badge', text: card.badge })]) : null
+    ]);
+  }
+
+  function callButtons() {
+    return [
+      el('button', { class: 'btn btn-white', id: 'btn-callback', type: 'button', text: '掛斷，打給華南確認',
+        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
+      el('button', { class: 'btn btn-outline-white', id: 'btn-165', type: 'button', text: '打 165 反詐騙',
+        onclick: function () { simDial('撥打 165（模擬）'); } })
+    ];
+  }
+
   function redScreen() {
     loadButtons();
     var whoL = labelOf('who'), wantsL = labelOf('wants');
+    var showCard = cardLoading || !!card;
     return el('div', { class: 'full bg-red' }, [
       el('h1', { text: '✖ 華南系統中，目前沒有專員在和您通話。' }),
       el('p', { text: '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。' }),
       el('p', { text: '有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。' }),
       el('p', { text: '這不是您的錯，騙子很專業。' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', id: 'btn-callback', type: 'button', text: '掛斷，打給華南確認',
-        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
-      el('button', { class: 'btn btn-outline-white', id: 'btn-165', type: 'button', text: '打 165 反詐騙',
-        onclick: function () { simDial('撥打 165（模擬）'); } }),
+      showCard ? null : callButtons(),
       el('p', { class: 'ask', text: '他說了什麼？' }),
+
       el('div', { class: 'ask-row' }, [
         el('button', { class: 'btn btn-outline-white', id: 'btn-who', type: 'button',
           text: whoL ? '他說他是：' + whoL : '他說他是…', onclick: function () { openSheet('who'); } }),
         el('button', { class: 'btn btn-outline-white', id: 'btn-wants', type: 'button',
           text: wantsL ? '他要我：' + wantsL : '他要我…', onclick: function () { openSheet('wants'); } })
       ]),
+      showCard ? truthCard() : null,
+      showCard ? callButtons() : null,
       el('div', { class: 'spacer' }),
       sheet ? sheetView() : null
     ]);
@@ -202,7 +246,7 @@
     });
   }
 
-  function goHome() { sheet = null; picked = { who: null, wants: null }; override = null; dialMsg = ''; lastKey = ''; render(); }
+  function goHome() { sheet = null; picked = { who: null, wants: null }; card = null; cardLoading = false; cardSeq++; override = null; dialMsg = ''; lastKey = ''; render(); }
 
   // ---------- render / poll ----------
   function currentScreen() {
@@ -213,7 +257,7 @@
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData]);
+    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
@@ -240,3 +284,4 @@
   poll();
   setInterval(poll, POLL_MS);
 })();
+
