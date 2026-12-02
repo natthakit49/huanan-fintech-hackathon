@@ -24,6 +24,18 @@
         "chatSessionId": "sess_e505c4c4-c9da-4efb-998f-9b9b7921a9b2",
         "timestamp": 1796245733339
       }
+    ],
+    "3. RED interstitial with exact copy from design doc §5, call-back buttons, and [他說他是…] [他要我…] button sheets loaded from `GET /api/x30/buttons`. _R1.5, R2.1–R2.2_": [
+      {
+        "executionId": "d3c5b0b4-0410-4765-a407-4848b18b65e3",
+        "chatSessionId": "sess_330807cb-f7b5-43bd-a6b0-597cef707d85",
+        "timestamp": 1796245801869
+      },
+      {
+        "executionId": "d3c5b0b4-0410-4765-a407-4848b18b65e3",
+        "chatSessionId": "sess_330807cb-f7b5-43bd-a6b0-597cef707d85",
+        "timestamp": 1796245877857
+      }
     ]
   }
 }

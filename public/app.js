@@ -97,7 +97,81 @@
     ]);
   }
 
-  // Placeholders until tasks 3 and 5 replace them.
+  // ---------- RED interstitial (copy: screen-copy.md / design doc §5) ----------
+  var buttonsData = null;   // GET /api/x30/buttons
+  var sheet = null;         // null | 'who' | 'wants'
+  var picked = { who: null, wants: null }; // chosen button ids (真話卡 rendering = task 4)
+
+  function loadButtons() {
+    if (buttonsData) return;
+    api('GET', '/api/x30/buttons').then(function (b) { buttonsData = b; lastKey = ''; render(); })
+      .catch(function () {});
+  }
+
+  function openSheet(which) { sheet = which; lastKey = ''; render(); }
+
+  function pick(which, id) {
+    picked[which] = id;
+    sheet = null;
+    lastKey = '';
+    var ids = [picked.who, picked.wants].filter(Boolean);
+    api('POST', '/api/x30', { customer_id: CUSTOMER_ID, buttons: ids })
+      .then(function (r) { window.PhoneApp.lastX30 = r; })
+      .catch(function () {});
+    render();
+  }
+
+  function sheetView() {
+    var items = (buttonsData && buttonsData[sheet]) || [];
+    var title = sheet === 'who' ? '他說他是…' : '他要我…';
+    var list = items.length
+      ? items.map(function (b) {
+          return el('button', { class: 'btn btn-white sheet-opt', type: 'button', text: b.label,
+            onclick: function () { pick(sheet, b.id); } });
+        })
+      : [el('p', { text: '載入中…' })];
+    return el('div', { class: 'sheet-wrap' }, [
+      el('div', { class: 'sheet-backdrop', onclick: function () { openSheet(null); } }),
+      el('div', { class: 'sheet' }, [
+        el('h2', { text: title })
+      ].concat(list, [
+        el('button', { class: 'btn btn-light', type: 'button', text: '取消', onclick: function () { openSheet(null); } })
+      ]))
+    ]);
+  }
+
+  function labelOf(which) {
+    var id = picked[which];
+    var it = buttonsData && buttonsData[which] && buttonsData[which].filter(function (b) { return b.id === id; })[0];
+    return it ? it.label : null;
+  }
+
+  function redScreen() {
+    loadButtons();
+    var whoL = labelOf('who'), wantsL = labelOf('wants');
+    return el('div', { class: 'full bg-red' }, [
+      el('h1', { text: '✖ 華南系統中，目前沒有專員在和您通話。' }),
+      el('p', { text: '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。' }),
+      el('p', { text: '有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。' }),
+      el('p', { text: '這不是您的錯，騙子很專業。' }),
+      dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
+      el('button', { class: 'btn btn-white', id: 'btn-callback', type: 'button', text: '掛斷，打給華南確認',
+        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
+      el('button', { class: 'btn btn-outline-white', id: 'btn-165', type: 'button', text: '打 165 反詐騙',
+        onclick: function () { simDial('撥打 165（模擬）'); } }),
+      el('p', { class: 'ask', text: '他說了什麼？' }),
+      el('div', { class: 'ask-row' }, [
+        el('button', { class: 'btn btn-outline-white', id: 'btn-who', type: 'button',
+          text: whoL ? '他說他是：' + whoL : '他說他是…', onclick: function () { openSheet('who'); } }),
+        el('button', { class: 'btn btn-outline-white', id: 'btn-wants', type: 'button',
+          text: wantsL ? '他要我：' + wantsL : '他要我…', onclick: function () { openSheet('wants'); } })
+      ]),
+      el('div', { class: 'spacer' }),
+      sheet ? sheetView() : null
+    ]);
+  }
+
+  // Placeholder until task 5 replaces GREEN.
   function placeholder(name, cls) {
     return el('div', { class: 'full ' + cls }, [
       el('h1', { text: name + '（尚未實作）' })
@@ -108,7 +182,7 @@
   var SCREENS = {
     NONE: homeScreen,
     GRAY: grayScreen,
-    RED: function () { return placeholder('RED', 'bg-red'); },
+    RED: redScreen,
     GREEN: function () { return placeholder('GREEN', 'bg-green'); }
   };
 
@@ -128,7 +202,7 @@
     });
   }
 
-  function goHome() { override = null; dialMsg = ''; lastKey = ''; render(); }
+  function goHome() { sheet = null; picked = { who: null, wants: null }; override = null; dialMsg = ''; lastKey = ''; render(); }
 
   // ---------- render / poll ----------
   function currentScreen() {
@@ -139,7 +213,7 @@
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg]);
+    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
