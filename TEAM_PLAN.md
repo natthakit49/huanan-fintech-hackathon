@@ -22,8 +22,8 @@
 | ใคร | งาน | ส่งภายใน |
 |---|---|---|
 | **Natthakit + Kiro** | เปิด Kiro → `.kiro/specs/ui-screens/tasks.md` → กด Start task ทีละข้อ (1→7 เป็น P0, 8 เป็น P1) commit หลังจบแต่ละข้อ | task 1–7 เสร็จ **พฤ. 21:00** |
-| **Nithit (C)** | เขียน `tests/x30_cases.json` ให้ครบ 45 เคส: คนร้าย 20 (解除分期×5, 假檢警×5, 假銀行客服×4, 假金管會×3, 遊戲點數/ATM×3), บทจริงของธนาคาร 20, ดักทาง 5 ล็อกเฉลย (`expect_flag`) **ก่อนรัน** | **พฤ. 18:00** |
-| **Tatchapon (B)** | ให้เพื่อนชาวไต้หวันตรวจ `.kiro/specs/ui-screens/screen-copy.md` และ SMS template ใน `lib/otpTemplates.js` / อัดเสียงคนร้าย `demo/scam_voice.mp3` / ร่างสไลด์ 1 หน้า | ข้อความ **พฤ. 21:00**, สไลด์ ศ. 13:00 |
+| **Tatchapon (C)** | เขียน `tests/x30_cases.json` ให้ครบ 45 เคส: คนร้าย 20 (解除分期×5, 假檢警×5, 假銀行客服×4, 假金管會×3, 遊戲點數/ATM×3), บทจริงของธนาคาร 20, ดักทาง 5 ล็อกเฉลย (`expect_flag`) **ก่อนรัน** | **พฤ. 18:00** |
+| **Nithit (B)** | ให้เพื่อนชาวไต้หวันตรวจ `.kiro/specs/ui-screens/screen-copy.md` และ SMS template ใน `lib/otpTemplates.js` / อัดเสียงคนร้าย `demo/scam_voice.mp3` / ร่างสไลด์ 1 หน้า | ข้อความ **พฤ. 21:00**, สไลด์ ศ. 13:00 |
 | **Claude** | ช่วย Kiro เมื่อติด, ต่อ UI กับ API, รัน eval จริงแล้วเขียนตัวเลขลง `eval_result_ai.md`, pre-warm cache, รีวิว (ไม่มี key หลุด, เดโมไม่พัง), README | ตามจุดตัด |
 
 ## จุดตัด (จากเอกสารทีม)
