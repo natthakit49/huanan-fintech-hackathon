@@ -3,11 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>員工端</title>
+<title>華南客服 Console（模擬）</title>
 <link rel="stylesheet" href="shared.css">
+<style>
+  body { padding: 16px; font-size: 20px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  #health { font-size: 14px; color: var(--gray); margin-bottom: 16px; }
+  .panel { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 22px; font-weight: 700; padding: 12px 28px; border: 0; border-radius: 8px; cursor: pointer; color: #fff; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  #btn-call { background: var(--green); }
+  #btn-end { background: var(--red); }
+  #btn-reset { background: var(--gray); font-size: 16px; padding: 8px 16px; }
+  #call-info { margin-top: 12px; color: var(--gray); }
+  #code-box { display: none; margin-top: 16px; text-align: center; }
+  #code-label { font-size: 18px; color: var(--gray); }
+  #code { font-size: 96px; font-weight: 800; letter-spacing: 12px; line-height: 1.2; }
+  #msg { margin-top: 8px; min-height: 1.5em; }
+</style>
 </head>
-<body style="position:relative;padding:16px">
+<body style="position:relative">
   <span class="sim-tag sim-tag-corner">模擬資料</span>
-  <h1>員工端（placeholder）</h1>
+  <h1>華南客服 Console（模擬）</h1>
+  <div id="health">狀態讀取中…</div>
+
+  <div class="panel">
+    <div>客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡</div>
+    <div class="row" style="margin-top:12px">
+      <button id="btn-call">撥出</button>
+      <button id="btn-end" disabled>掛斷</button>
+    </div>
+    <div id="call-info"></div>
+    <div id="code-box">
+      <div id="code-label">請對客戶唸出此通話驗證碼（模擬）</div>
+      <div id="code"></div>
+    </div>
+    <div id="msg" class="c-red"></div>
+  </div>
+
+  <div class="row"><button id="btn-reset">重設 Demo</button></div>
+
+  <script src="staff.js"></script>
 </body>
 </html>

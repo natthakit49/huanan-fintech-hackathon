@@ -55,6 +55,18 @@
         "chatSessionId": "sess_55aaa211-1747-4364-96d8-4ad100a85c9b",
         "timestamp": 1796246102172
       }
+    ],
+    "6. `public/staff.html` + `staff.js`: 撥出/掛斷 with big spoken code, health status, 重設 Demo. _R6.1, R6.2, R6.4, R6.5_": [
+      {
+        "executionId": "561549b2-9d1c-40c4-b8df-2324f623ae62",
+        "chatSessionId": "sess_218bbf66-0bc8-4804-89b4-4ef25f6c1fdf",
+        "timestamp": 1796246226413
+      },
+      {
+        "executionId": "561549b2-9d1c-40c4-b8df-2324f623ae62",
+        "chatSessionId": "sess_218bbf66-0bc8-4804-89b4-4ef25f6c1fdf",
+        "timestamp": 1796246316572
+      }
     ]
   }
 }
