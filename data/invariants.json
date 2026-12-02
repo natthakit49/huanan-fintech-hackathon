@@ -1,0 +1,8 @@
+{
+  "ATM_OPERATION": "ATM 沒有「解除分期」功能。",
+  "GIVE_OTP": "華南不會在電話中跟您要驗證碼。",
+  "TRANSFER_SAFE_ACCOUNT": "檢警不會要您把錢轉到「監管帳戶」。",
+  "KEEP_SECRET": "華南永遠不會要您保密。",
+  "INSTALL_APP": "華南不會要您安裝其他 App。",
+  "BUY_GAME_CARD": "沒有任何機關收遊戲點數。"
+}

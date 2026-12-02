@@ -1,0 +1,46 @@
+{
+  "911442b8d38e516f88cace6b1f7d7ebd9e974303df3ac383b50f61ddb1e6c153": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "我是華南客服",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "您網購被設成12期分期，每月扣2,499",
+        "amount": 2499
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "現在去ATM解除"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "不要掛電話，也不要告訴家人"
+      }
+    ]
+  },
+  "804cecb79dc943cd543d3c81e988e9360d0f18688f3acce6145f4bd58a6ea2af": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "我是華南信用卡中心林專員",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您的信用卡下個月到期，新卡已寄出",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "收到後請在 App 開卡"
+      }
+    ]
+  }
+}

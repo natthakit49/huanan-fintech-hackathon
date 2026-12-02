@@ -1,4 +1,4 @@
-# Saves the AWS credentials currently set in THIS PowerShell window into .env (gitignored),
+﻿# Saves the AWS credentials currently set in THIS PowerShell window into .env (gitignored),
 # so scripts and Claude can call Bedrock without the keys being pasted again.
 # Usage: paste the "Windows (PowerShell)" block from Workshop Studio, then run:  .\save_aws_env.ps1
 $envFile = Join-Path $PSScriptRoot '.env'
@@ -7,7 +7,7 @@ if (-not $Env:AWS_ACCESS_KEY_ID -or -not $Env:AWS_SECRET_ACCESS_KEY -or -not $En
     exit 1
 }
 $region = if ($Env:AWS_DEFAULT_REGION) { $Env:AWS_DEFAULT_REGION } else { 'us-west-2' }
-$model = 'us.anthropic.claude-sonnet-5-5'
+$model = 'us.anthropic.claude-haiku-5-5'
 if (Test-Path $envFile) {
     $old = Get-Content $envFile | Where-Object { $_ -match '^BEDROCK_MODEL_ID=(.+)$' } | Select-Object -First 1
     if ($old) { $model = $old.Split('=', 2)[1] }

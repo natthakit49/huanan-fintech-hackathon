@@ -1,0 +1,16 @@
+{
+  "name": "huanan-truth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "華南說真話 — 2026 NTU x Hua Nan FinTech Hackathon, Team Mike #47. All data is mock / 所有資料皆為模擬.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "eval": "node tests/run_eval.js",
+    "smoke": "node tests/smoke.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+    "express": "^4.21.2"
+  }
+}
