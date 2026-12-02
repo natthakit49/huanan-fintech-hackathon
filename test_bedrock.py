@@ -45,7 +45,7 @@ def test_prompt(region: str, model_id: str) -> None:
     resp = runtime.converse(
         modelId=model_id,
         messages=[{"role": "user", "content": [{"text": "Reply with exactly: Bedrock connection OK"}]}],
-        inferenceConfig={"maxTokens": 50, "temperature": 0},
+        inferenceConfig={"maxTokens": 50},  # newer Claude models reject `temperature`
     )
     print("Model reply:", resp["output"]["message"]["content"][0]["text"])
     print("Tokens:", resp.get("usage"))
