@@ -225,3 +225,7 @@ __marimo__/
 # Node
 node_modules/
 logs/
+
+# lib/ holds our Node backend modules — must be tracked (Python template ignores it)
+!lib/
+
