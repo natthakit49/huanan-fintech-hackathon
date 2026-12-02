@@ -89,6 +89,7 @@
       el('h1', { text: '● 無法確認這通電話' }),
       el('p', { text: '華南無法確認其他機關或其他銀行的案件。' }),
       el('p', { text: '但不管是誰，都不會在電話中要您轉帳或唸驗證碼。' }),
+      server.screen === 'RED' && cardAllUnverifiable() ? truthCard() : null,
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
       el('button', { class: 'btn btn-white', type: 'button', text: '掛斷，用 App 回撥華南',
@@ -97,6 +98,10 @@
         onclick: function () { simDial('撥打 165（模擬）'); } }),
       server.screen === 'NONE'
         ? el('button', { class: 'btn btn-outline-white', type: 'button', text: '回首頁', onclick: goHome })
+        : null,
+      server.screen === 'RED' && cardAllUnverifiable()
+        ? el('button', { class: 'btn btn-outline-white', type: 'button', text: '重新選擇',
+            onclick: function () { sheet = null; picked = { who: null, wants: null }; card = null; cardSeq++; lastKey = ''; render(); } })
         : null
     ]);
   }
@@ -215,25 +220,77 @@
     ]);
   }
 
-  // Placeholder until task 5 replaces GREEN.
-  function placeholder(name, cls) {
-    return el('div', { class: 'full ' + cls }, [
-      el('h1', { text: name + '（尚未實作）' })
+  // ---------- GREEN: simulated push banner (1.5 s) -> green screen ----------
+  var BANNER_MS = 1500;
+  var greenId = null;       // identity of the current green episode
+  var greenBannerDone = false;
+  var greenTimer = null;
+
+  function greenKey(s) {
+    return String(s.call_id || '') + '|' + String((s.push && s.push.sent_at) || '');
+  }
+
+  // Called on every state change: start/stop the banner timer.
+  function trackGreen() {
+    if (server.screen !== 'GREEN') {
+      greenId = null; greenBannerDone = false;
+      if (greenTimer) { clearTimeout(greenTimer); greenTimer = null; }
+      return;
+    }
+    var id = greenKey(server);
+    if (id !== greenId) {
+      greenId = id; greenBannerDone = false;
+      if (greenTimer) clearTimeout(greenTimer);
+      greenTimer = setTimeout(function () {
+        greenTimer = null; greenBannerDone = true; lastKey = ''; render();
+      }, BANNER_MS);
+    }
+  }
+
+  function greenScreen(s) {
+    var st = s.staff || {};
+    if (!greenBannerDone) {
+      return el('div', { class: 'push-stage' }, [
+        el('div', { class: 'push-banner', id: 'push-banner' }, [
+          el('span', { class: 'sim-tag', text: '模擬推播' }),
+          el('div', { class: 'push-title', text: '華南行動銀行' }),
+          el('div', { text: '✔ 華南銀行正在和您通話' })
+        ])
+      ]);
+    }
+    return el('div', { class: 'full bg-green', id: 'green-screen' }, [
+      el('h1', { text: '✔ 華南銀行正在和您通話' }),
+      el('p', { text: '專員：' + (st.display || '') + '（' + (st.badge || '') + '・' + (st.dept || '') + '）' }),
+      el('p', { text: '來電事由：' + (s.purpose || '') }),
+      el('div', { class: 'code-label', text: '確認碼' }),
+      el('div', { class: 'big-code', id: 'green-code', text: String(s.code == null ? '' : s.code) }),
+      el('p', { text: '請『他唸給您聽』。您不用唸任何號碼給任何人。他唸不出來？直接掛斷。' }),
+      el('div', { class: 'spacer' }),
+      dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
+      el('button', { class: 'btn btn-white', id: 'btn-green-hangup', type: 'button', text: '掛斷，改打華南客服',
+        onclick: function () { simDial('撥打華南客服（模擬）'); } })
     ]);
   }
 
-  // State machine registry: screen name -> renderer. Tasks 3/5 overwrite RED/GREEN.
+  // GRAY also shows when 真話卡 has only UNVERIFIABLE rows (R1.7).
+  function cardAllUnverifiable() {
+    if (!card || !card.rows || !card.rows.length) return false;
+    return card.rows.every(function (r) { return r.verdict === 'UNVERIFIABLE'; });
+  }
+
+  // State machine registry: screen name -> renderer.
   var SCREENS = {
     NONE: homeScreen,
     GRAY: grayScreen,
     RED: redScreen,
-    GREEN: function () { return placeholder('GREEN', 'bg-green'); }
+    GREEN: greenScreen
   };
 
   // ---------- actions ----------
   function askDidCall() {
     fetchState().then(function (s) {
       server = s;
+      trackGreen();
       // Never GREEN: RED if the server says RED, otherwise GRAY.
       override = s.screen === 'RED' ? null : 'GRAY';
       dialMsg = '';
@@ -252,12 +309,13 @@
   function currentScreen() {
     // Local GRAY override only applies while the server has nothing to show.
     if (override && server.screen === 'NONE') return override;
+    if (server.screen === 'RED' && !cardLoading && cardAllUnverifiable()) return 'GRAY';
     return server.screen || 'NONE';
   }
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading]);
+    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
@@ -270,6 +328,7 @@
     return fetchState().then(function (s) {
       if (s.screen !== 'NONE') override = null;
       server = s;
+      trackGreen();
       render();
     }).catch(function () {
       // backend unreachable: keep last view; fail-safe GRAY if we were on home

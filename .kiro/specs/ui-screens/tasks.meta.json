@@ -48,6 +48,13 @@
         "chatSessionId": "sess_18ee9247-4fa4-43fa-a5c4-8ae9a98a31b8",
         "timestamp": 1796245996603
       }
+    ],
+    "5. GREEN flow: 模擬推播 banner then green screen with staff, purpose, big code and the \"他唸給您聽\" text. GRAY screen. _R1.6–R1.7_": [
+      {
+        "executionId": "b17d8660-f730-428b-9dfe-f4711c3af5e3",
+        "chatSessionId": "sess_55aaa211-1747-4364-96d8-4ad100a85c9b",
+        "timestamp": 1796246102172
+      }
     ]
   }
 }
