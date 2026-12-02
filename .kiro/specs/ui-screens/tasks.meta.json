@@ -12,6 +12,18 @@
         "chatSessionId": "sess_3a1dfcdd-6d90-4ec7-9eee-1a96c7b63ec6",
         "timestamp": 1796245557774
       }
+    ],
+    "2. `public/app.html` + `app.js`: polling `GET /api/app/state` every 1 s; home screen (NONE) with 「華南有打給我嗎？」 and the 通話中 toggle (`POST /api/device/call-state`). _R1.2–R1.4_": [
+      {
+        "executionId": "fff5cbf7-5310-4f8f-b847-ca09ee891439",
+        "chatSessionId": "sess_e505c4c4-c9da-4efb-998f-9b9b7921a9b2",
+        "timestamp": 1796245655668
+      },
+      {
+        "executionId": "fff5cbf7-5310-4f8f-b847-ca09ee891439",
+        "chatSessionId": "sess_e505c4c4-c9da-4efb-998f-9b9b7921a9b2",
+        "timestamp": 1796245733339
+      }
     ]
   }
 }
