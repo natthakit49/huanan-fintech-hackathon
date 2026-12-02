@@ -47,6 +47,14 @@
   .truth-card .truth-table th, .truth-card .truth-table td { padding: 8px 6px; }
   .truth-card .badge-row { margin-top: 10px; }
   .truth-card .badge { font-size: 18px; }
+  .free-box { margin-top: 16px; }
+  .free-box label { display: block; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .free-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 20px; line-height: 1.4; padding: 10px; border-radius: 12px; border: 2px solid #fff; color: var(--text); background: #fff; resize: none; }
+  .free-box .free-hint { margin-top: 8px; font-size: 20px; }
+  .free-box .btn:disabled { opacity: .6; cursor: default; }
+  .truth-card.loading { display: flex; align-items: center; gap: 12px; font-size: 20px; padding: 16px; }
+  .spinner { width: 28px; height: 28px; flex: none; border: 4px solid #BDBDBD; border-top-color: #1F4E79; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .push-stage { flex: 1; background: #F2F4F7; padding: 44px 12px 0; }
   .push-banner { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); border-left: 8px solid var(--green); font-size: 20px; font-weight: 700; animation: pushin .3s ease-out; }
   .push-banner .sim-tag { float: right; font-size: 14px; }

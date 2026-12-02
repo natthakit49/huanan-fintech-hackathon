@@ -138,6 +138,42 @@
     render();
   }
 
+  // ---------- free-text X30 (live:true) ----------
+  var freeText = '';
+  var freeHint = '';
+
+  function askText() {
+    var text = freeText.trim();
+    if (!text) { freeHint = '請先貼上或輸入對方說的話。'; lastKey = ''; render(); return; }
+    if (cardLoading) return;
+    freeHint = '';
+    sheet = null;
+    var seq = ++cardSeq;
+    card = null;
+    cardLoading = true;
+    api('POST', '/api/x30', { customer_id: CUSTOMER_ID, text: text, live: true })
+      .then(function (r) { if (seq !== cardSeq) return; card = r && r.rows ? r : { error: true }; })
+      .catch(function () { if (seq === cardSeq) card = { error: true }; })
+      .then(function () { if (seq !== cardSeq) return; cardLoading = false; window.PhoneApp.lastX30 = card; lastKey = ''; render(); });
+    lastKey = '';
+    render();
+  }
+
+  function freeTextBox() {
+    var ta = el('textarea', { id: 'free-text', rows: '3', placeholder: '例如：對方說我的帳戶有問題，要我配合操作…' });
+    ta.value = freeText;
+    ta.addEventListener('input', function () { freeText = ta.value; });
+    var btn = el('button', { class: 'btn btn-white', id: 'btn-ask-text', type: 'button',
+      text: cardLoading ? '查詢中…' : '查真話', onclick: askText });
+    if (cardLoading) btn.disabled = true;
+    return el('div', { class: 'free-box' }, [
+      el('label', { for: 'free-text', text: '貼上對方說的話或收到的訊息' }),
+      ta,
+      freeHint ? el('div', { class: 'free-hint', text: freeHint }) : null,
+      btn
+    ]);
+  }
+
   function sheetView() {
     var items = (buttonsData && buttonsData[sheet]) || [];
     var title = sheet === 'who' ? '他說他是…' : '他要我…';
@@ -164,7 +200,9 @@
   }
 
   function truthCard() {
-    if (cardLoading) return el('div', { class: 'truth-card' }, [el('p', { text: '查詢中…' })]);
+    if (cardLoading) return el('div', { class: 'truth-card loading', role: 'status' }, [
+      el('span', { class: 'spinner' }), el('span', { text: '查詢中，請稍候幾秒…' })
+    ]);
     if (!card) return null;
     if (card.error) return el('div', { class: 'truth-card' }, [el('p', { text: '暫時無法查詢。請直接掛斷，打給華南確認。' })]);
     var rows = (card.rows || []).map(function (r) {
@@ -213,6 +251,7 @@
         el('button', { class: 'btn btn-outline-white', id: 'btn-wants', type: 'button',
           text: wantsL ? '他要我：' + wantsL : '他要我…', onclick: function () { openSheet('wants'); } })
       ]),
+      freeTextBox(),
       showCard ? truthCard() : null,
       showCard ? callButtons() : null,
       el('div', { class: 'spacer' }),
@@ -315,7 +354,7 @@
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone]);
+    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;

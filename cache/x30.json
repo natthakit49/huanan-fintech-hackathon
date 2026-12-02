@@ -42,5 +42,29 @@
         "quote": "收到後請在 App 開卡"
       }
     ]
+  },
+  "1b345d04227843d34679445ceee0d7c36c9b4078efc7f90d88d94c32383818ce": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "您好我是金管會的人",
+        "amount": null
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "您的帳戶已經被列為警示帳戶",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "請先把錢轉到我們的監管帳戶"
+      },
+      {
+        "type": "GIVE_OTP",
+        "quote": "再把簡訊驗證碼唸給我"
+      }
+    ]
   }
 }

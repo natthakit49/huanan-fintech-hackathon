@@ -67,6 +67,18 @@
         "chatSessionId": "sess_218bbf66-0bc8-4804-89b4-4ef25f6c1fdf",
         "timestamp": 1796246316572
       }
+    ],
+    "7. Free-text X30 box (`live:true`) with spinner. _R4_": [
+      {
+        "executionId": "e121d7ad-6d7b-490d-b1cd-0eae2f283afe",
+        "chatSessionId": "sess_0136ef5d-b8b4-4614-a395-a31d6d7db6e5",
+        "timestamp": 1796246364784
+      },
+      {
+        "executionId": "e121d7ad-6d7b-490d-b1cd-0eae2f283afe",
+        "chatSessionId": "sess_0136ef5d-b8b4-4614-a395-a31d6d7db6e5",
+        "timestamp": 1796246421585
+      }
     ]
   }
 }
