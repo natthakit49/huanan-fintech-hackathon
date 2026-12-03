@@ -105,7 +105,8 @@ app.get('/api/app/state', (req, res) => {
   } else if (d.in_call) {
     screen = 'RED';
   }
-  res.json({ screen, in_call: d.in_call, ...body, hold: hold || null, epoch: store.meta.epoch });
+  // vendor_call lets 「華南有打給我嗎？」 answer GRAY (we can't vouch for a vendor) instead of a clear "no".
+  res.json({ screen, in_call: d.in_call, ...body, vendor_call: Boolean(vendor), hold: hold || null, epoch: store.meta.epoch });
 });
 
 // ---------- 真話卡 (X30) ----------

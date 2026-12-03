@@ -15,7 +15,8 @@ async function main() {
   const check = (cond, msg) => { assert.ok(cond, msg); ok++; console.log('  ✓', msg); };
 
   await j('POST', '/api/reset');
-  check((await j('GET', '/api/app/state?customer_id=C001')).screen === 'NONE', 'idle -> NONE');
+  const idle = await j('GET', '/api/app/state?customer_id=C001');
+  check(idle.screen === 'NONE' && idle.vendor_call === false, 'idle -> NONE, no vendor call (button answers a clear no)');
 
   await j('POST', '/api/device/call-state', { ...C, in_call: true });
   check((await j('GET', '/api/app/state?customer_id=C001')).screen === 'RED', 'in call, no bank call -> RED');

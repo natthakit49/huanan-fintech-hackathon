@@ -22,7 +22,11 @@
   var EN = {
     '華南行動銀行': 'Hua Nan Mobile Banking', '帳戶總覽': 'Accounts', '活期存款餘額': 'Savings balance',
     '轉帳': 'Transfer', '帳戶明細': 'Statements', '信用卡': 'Credit cards', '繳費': 'Pay bills',
-    '華南有打給我嗎？': 'Is Hua Nan calling me?', '通話中（模擬）': 'On a call (simulated)',
+    '華南有打給我嗎？': 'Is Hua Nan calling me?',
+    '✖ 華南目前沒有人打給您。': '✖ Nobody from Hua Nan is calling you right now.',
+    '華南的紀錄中，現在沒有任何專員在和您聯絡。': 'Hua Nan’s records show no officer contacting you right now.',
+    '如果有人在電話中自稱華南，那不是華南。請直接掛斷。': 'If someone on the phone says they are Hua Nan, they are not. Hang up.',
+    '真的華南打來時，App 會先跳出通知和確認碼。': 'When Hua Nan really calls, the app shows a notification and a code first.', '通話中（模擬）': 'On a call (simulated)',
     '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。': 'When Hua Nan calls you, this app always notifies you first. No notification? Hang up and call back.',
     '● 無法確認這通電話': '● We can\u2019t verify this call',
     '華南無法確認其他機關或其他銀行的案件。': 'Hua Nan can\u2019t verify cases of other agencies or banks.',
@@ -186,6 +190,23 @@
         ? el('button', { class: 'btn btn-outline-white', type: 'button', text: t('重新選擇'),
             onclick: function () { sheet = null; picked = { who: null, wants: null }; card = null; cardSeq++; lastKey = ''; render(); } })
         : null
+    ]);
+  }
+
+  // ---------- 「華南有打給我嗎？」 answered "no" (not on a call, nobody at Hua Nan is calling) ----------
+  function noCallScreen() {
+    return el('div', { class: 'full bg-red' }, [
+      el('h1', { text: t('✖ 華南目前沒有人打給您。') }),
+      el('p', { text: t('華南的紀錄中，現在沒有任何專員在和您聯絡。') }),
+      el('p', { text: t('如果有人在電話中自稱華南，那不是華南。請直接掛斷。') }),
+      el('p', { text: t('真的華南打來時，App 會先跳出通知和確認碼。') }),
+      el('div', { class: 'spacer' }),
+      dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
+      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，用 App 回撥華南'),
+        onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165'),
+        onclick: function () { simDial(t('撥打 165（模擬）')); } }),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('回首頁'), onclick: goHome })
     ]);
   }
 
@@ -479,7 +500,8 @@
     GRAY: grayScreen,
     RED: redScreen,
     GREEN: greenScreen,
-    HOLD: holdScreen
+    HOLD: holdScreen,
+    NOCALL: noCallScreen
   };
 
   // ---------- actions ----------
@@ -488,7 +510,8 @@
       server = s;
       trackGreen();
       // Never GREEN: RED if the server says RED, otherwise GRAY.
-      override = s.screen === 'RED' ? null : 'GRAY';
+      // Hua Nan's own call log is the source of truth: no CTI call and no vendor call -> a clear "no".
+      override = s.screen === 'RED' ? null : (s.vendor_call ? 'GRAY' : 'NOCALL');
       dialMsg = '';
       lastKey = '';
       render();
