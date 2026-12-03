@@ -31,3 +31,19 @@ Optional AI: copy `.env.example` to `.env` and fill in temporary AWS credentials
 | JSON mock data | core banking, card & installment systems |
 
 Out of scope: investment / romance scams, victims who never open the app or SMS, number spoofing, remote-control takeover.
+
+## Evaluation (team-written cases)
+
+45 scripts written by the team before running (20 scam, 20 real bank calls, 5 "pre-bunk" scripts that tell the victim to ignore warnings). Answers were locked before the run. These are not real 165 hotline data.
+
+| | AI (Bedrock, Claude Haiku) | Rule fallback (no AI) |
+|---|---|---|
+| Scam scripts flagged | **18/20** | 17/20 |
+| Real bank calls wrongly flagged | **2/20** | 7/20 |
+| Pre-bunk scripts flagged | 4/5 | 4/5 |
+| Valid JSON on first try | 45/45 | — |
+| Latency p50 / p95 | 3.0 s / 4.7 s | instant |
+
+Full per-case results: [tests/eval_result_ai.md](tests/eval_result_ai.md), [tests/eval_result_rules.md](tests/eval_result_rules.md). Re-run: `node tests/run_eval.js ai` or `node tests/run_eval.js rules`.
+
+Known misses: fake police/prosecutor calls with no explicit request stay gray (UNVERIFIABLE), not red; real calls about loans or "upload in our app" can be flagged; requests for online-banking passwords have no request type yet.
