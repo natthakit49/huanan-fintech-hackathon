@@ -127,6 +127,16 @@
   @keyframes seal { 0% { opacity: 0; transform: scale(1.7) rotate(-8deg); } 70% { opacity: 1; transform: scale(.94) rotate(-2deg); } 100% { opacity: 1; transform: none; } }
   .sheet-backdrop { animation: fadeIn .2s ease-out; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  /* hold-to-continue on the red screen: small, quiet, at the very bottom */
+  .btn-hold { position: relative; overflow: hidden; display: block; width: 100%; margin: 8px 0 4px; padding: 12px 14px;
+    background: transparent; color: rgba(255,255,255,.85); border: 1px dashed rgba(255,255,255,.55); border-radius: 12px;
+    font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .btn-hold-fill { position: absolute; inset: 0; width: 0; background: rgba(255,255,255,.22); transition: width 0s; }
+  .btn-hold.holding .btn-hold-fill { width: 100%; transition: width 3s linear; }
+  .btn-hold-text { position: relative; }
+  .call-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%;
+    padding: 46px 16px 12px; /* top room for the EN toggle and 模擬資料 tag that sit over the corner */ background: #c62828; color: #fff; border: 0; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+  .call-strip-more { font-weight: 700; text-decoration: underline; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>

@@ -23,7 +23,7 @@ Optional AI: copy `.env.example` to `.env` and fill in temporary AWS credentials
 ## How it works
 - **AI extracts, the bank decides.** Claude Haiku on Amazon Bedrock turns free Chinese text into a closed set of claim/request types. Verdicts come only from fixed lookups on the bank's own (mock) records. Personal data is redacted before any AI call.
 - **Green only when the bank pushed first.** A real bank call creates an active-call record (CTI); the app shows staff, purpose and a 2-digit code the staff member reads aloud.
-- **Red appears by itself** when the phone is in a call and no Hua Nan staff is calling.
+- **Red appears by itself** when the phone is in a call and no Hua Nan staff is calling. Talking to family and really need the app? **Hold a button for 3 seconds** to keep using it for the rest of that call (a short pause, not a wall); a red strip stays on top, and risky actions are still paused.
 - **SMS that says what the code does**, warning first, ≤70 characters (1 segment). While the customer is on a call with no Hua Nan staff, the transfer is paused for 30 minutes.
 - **「華南有打給我嗎？」 (Is Hua Nan calling me?)** One button on the home screen. If no Hua Nan staff is calling, it says so plainly; if a scheduled vendor might be calling, it shows **gray** (we can't vouch for vendors — call Hua Nan back) instead of green.
 

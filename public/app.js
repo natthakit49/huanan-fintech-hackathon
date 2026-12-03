@@ -13,6 +13,9 @@
   var dialMsg = '';         // simulated dial notice
   var lastKey = '';         // avoid re-rendering identical state (keeps focus/clicks stable)
   var toggleBusy = false;
+  var skipRed = false;      // customer held "this call isn't about the bank" for 3 s; cleared when the call ends
+  var HOLD_TO_SKIP_MS = 3000;
+  var holdTimer = null;     // module-level so a re-render always cancels an unfinished hold
 
   // ---------- language: zh (default, team design doc) / en (for international judges) ----------
   var LANG_KEY = 'huanan_lang';
@@ -42,6 +45,9 @@
     '查詢中，請稍候幾秒…': 'Checking, this takes a few seconds…',
     '暫時無法查詢。請直接掛斷，打給華南確認。': 'Can\u2019t check right now. Hang up and call Hua Nan to confirm.',
     '他說': 'He says', '華南看到': 'Hua Nan sees', '結果': 'Result',
+    '這通電話和銀行無關？按住 3 秒繼續使用 App': 'Call not about the bank? Hold 3 s to keep using the app',
+    '繼續按住…': 'Keep holding…',
+    '通話中・華南目前沒有專員在和您通話': 'On a call · No Hua Nan officer is on it', '查看': 'View',
     '掛斷，打給華南確認': 'Hang up and call Hua Nan', '打 165 反詐騙': 'Call 165 anti-fraud line',
     '✖ 華南系統中，目前沒有專員在和您通話。': '✖ No Hua Nan officer is on a call with you right now.',
     '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。': 'Whether he says he is the bank, the police or a prosecutor, none of them will ask you to use an ATM or an app, or ask for your SMS code.',
@@ -145,7 +151,17 @@
     ];
     var bell = el('span', { class: 'bell', 'aria-hidden': 'true' }); bell.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
 
+    // After "hold to continue": a calm reminder strip stays on top for the rest of this call.
+    var strip = (skipRed && server.screen === 'RED')
+      ? el('button', { class: 'call-strip', id: 'call-strip', type: 'button',
+          onclick: function () { skipRed = false; lastKey = ''; render(); } }, [
+          el('span', { text: t('通話中・華南目前沒有專員在和您通話') }),
+          el('span', { class: 'call-strip-more', text: t('查看') })
+        ])
+      : null;
+
     return el('div', { class: 'home' }, [
+      strip,
       el('div', { class: 'hello-row' }, [
         el('div', { class: 'hello', text: hello + t('，陳阿嬤') }),
         bell
@@ -376,8 +392,37 @@
       showCard ? truthCard() : null,
       showCard ? callButtons() : null,
       el('div', { class: 'spacer' }),
+      holdToContinue(),
       sheet ? sheetView() : null
     ]);
+  }
+
+  // Talking to family and really need the app? Hold 3 s: a short pause, not a wall.
+  // A scammer rushing the victim has to wait too; a quick tap does nothing.
+  function holdToContinue() {
+    var b = el('button', { class: 'btn-hold', id: 'btn-hold-skip', type: 'button' }, [
+      el('span', { class: 'btn-hold-fill', 'aria-hidden': 'true' }),
+      el('span', { class: 'btn-hold-text', text: t('這通電話和銀行無關？按住 3 秒繼續使用 App') })
+    ]);
+    function start(e) {
+      if (holdTimer) return;
+      if (e && e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      if (e) e.preventDefault();
+      b.classList.add('holding');
+      b.querySelector('.btn-hold-text').textContent = t('繼續按住…');
+      holdTimer = setTimeout(function () { holdTimer = null; skipRed = true; lastKey = ''; render(); }, HOLD_TO_SKIP_MS);
+    }
+    function stop() {
+      if (!holdTimer) return;
+      clearTimeout(holdTimer); holdTimer = null;
+      b.classList.remove('holding');
+      b.querySelector('.btn-hold-text').textContent = t('這通電話和銀行無關？按住 3 秒繼續使用 App');
+    }
+    b.addEventListener('pointerdown', start);
+    b.addEventListener('keydown', start);
+    ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (ev) { b.addEventListener(ev, stop); });
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); }); // long-press menu on phones
+    return b;
   }
 
   // ---------- GREEN: simulated push banner (1.5 s) -> green screen ----------
@@ -522,12 +567,13 @@
     });
   }
 
-  function goHome() { sheet = null; picked = { who: null, wants: null }; card = null; cardLoading = false; cardSeq++; override = null; dialMsg = ''; lastKey = ''; render(); }
+  function goHome() { skipRed = false; sheet = null; picked = { who: null, wants: null }; card = null; cardLoading = false; cardSeq++; override = null; dialMsg = ''; lastKey = ''; render(); }
 
   // ---------- render / poll ----------
   function currentScreen() {
     // Local GRAY override only applies while the server has nothing to show.
-    if (server.screen === 'RED' && server.hold) return 'HOLD'; // hold overrides RED
+    if (server.screen === 'RED' && server.hold) return 'HOLD'; // hold overrides RED (even after hold-to-continue)
+    if (skipRed && server.screen === 'RED') return 'NONE';    // customer chose to keep using the app during this call
     if (override && server.screen === 'NONE') return override;
     if (server.screen === 'RED' && !cardLoading && cardAllUnverifiable()) return 'GRAY';
     return server.screen || 'NONE';
@@ -555,9 +601,10 @@
   var lastScreenName = null, lastCardShown = null;
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([lang, name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
+    var key = JSON.stringify([lang, name, skipRed, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
     if (key === lastKey) return;
     lastKey = key;
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } // screen is being rebuilt: an unfinished hold does not count
     var make = SCREENS[name] || SCREENS.NONE;
     root.textContent = '';
     var screenEl = make(server);
@@ -584,6 +631,7 @@
       }
       lastEpoch = s.epoch;
       if (s.screen !== 'NONE') override = null;
+      if (!s.in_call || s.screen !== 'RED') skipRed = false; // call ended or a real Hua Nan call: the choice expires
       server = s;
       trackGreen();
       render();
