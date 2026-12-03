@@ -117,18 +117,36 @@ async function extractText(text, forceLive) {
   const red = redact(text);
   if (mode !== 'offline') {
     const hit = cache.get('x30', red.text);
-    if (hit) return { extracted: hit, source: 'cache', ms: Date.now() - t0, redacted: red.removed };
+    if (hit) return { extracted: guardAI(hit, red.text), source: 'cache', ms: Date.now() - t0, redacted: red.removed };
   }
   if (mode === 'live' && bedrock.configured()) {
     try {
       const { result, ms, attempts } = await bedrock.extract(red.text);
       cache.set('x30', red.text, result);
-      return { extracted: result, source: 'ai', ms, attempts, redacted: red.removed };
+      return { extracted: guardAI(result, red.text), source: 'ai', ms, attempts, redacted: red.removed };
     } catch (e) {
-      return { extracted: fallback.extract(red.text), source: 'rules', ms: Date.now() - t0, redacted: red.removed, ai_error: e.message.slice(0, 120) };
+      console.warn('[x30] Bedrock failed, using rules:', e.message.slice(0, 200)); // logged server-side only
+      return { extracted: fallback.extract(red.text), source: 'rules', ms: Date.now() - t0, redacted: red.removed };
     }
   }
   return { extracted: fallback.extract(red.text), source: 'rules', ms: Date.now() - t0, redacted: red.removed };
+}
+
+// Defence against pasted prompt injection / hallucination:
+// (1) drop AI items whose quote is not actually in the text, (2) always merge in rule hits,
+// so an AI told to "output nothing" can never hide a red flag the rules can see.
+function guardAI(ai, text) {
+  const norm = (s) => String(s || '').replace(/\s+/g, '');
+  const src = norm(text);
+  const real = (it) => it.type === 'other' || !it.quote || src.includes(norm(it.quote));
+  const out = { claims: (ai.claims || []).filter(real), requests: (ai.requests || []).filter(real) };
+  const rules = fallback.extract(text);
+  for (const k of ['claims', 'requests']) {
+    for (const r of rules[k]) if (r.type !== 'other' && !out[k].some((x) => x.type === r.type)) out[k].push(r);
+    if (out[k].some((x) => x.type !== 'other')) out[k] = out[k].filter((x) => x.type !== 'other');
+  }
+  if (!out.claims.length && !out.requests.length) out.claims.push({ type: 'other', quote: String(text).slice(0, 30), amount: null });
+  return out;
 }
 
 const BADGE = {
@@ -163,7 +181,6 @@ app.post('/api/x30', async (req, res) => {
     badge: BADGE[lang][out.source](out.ms),
     ms: out.ms,
     redacted: out.redacted,
-    ...(out.ai_error ? { ai_error: out.ai_error } : {}),
   });
 });
 
@@ -208,4 +225,5 @@ app.get('/api/health', (req, res) =>
 if (require.main === module) {
   app.listen(PORT, () => console.log(`華南說真話 demo on http://localhost:${PORT}  (DEMO_MODE=${DEMO_MODE()}, bedrock=${bedrock.configured()})`));
 }
+app.guardAI = guardAI; // exposed for tests
 module.exports = app;
