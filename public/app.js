@@ -75,11 +75,22 @@
     if (e.key === LANG_KEY) setLang(e.newValue === 'en' ? 'en' : 'zh');
   });
 
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
       if (k === 'class') n.className = attrs[k];
       else if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'onclick' && tag === 'button') {
+        // Every tap re-renders the whole screen, which used to cut the press animation off.
+        // Show the press for a beat, then run the handler (feels like a real button, not a jump cut).
+        var fn = attrs[k];
+        n.addEventListener('click', function (e) {
+          if (n.disabled || n.classList.contains('is-pressed')) return;
+          n.classList.add('is-pressed');
+          setTimeout(function () { try { fn.call(n, e); } finally { n.classList.remove('is-pressed'); } }, REDUCED ? 0 : 110); // un-press in case nothing re-renders
+        });
+      }
       else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), attrs[k]);
       else n.setAttribute(k, attrs[k]);
     });
@@ -277,11 +288,11 @@
     ]);
     if (!card) return null;
     if (card.error) return el('div', { class: 'truth-card' }, [el('p', { text: t('暫時無法查詢。請直接掛斷，打給華南確認。') })]);
-    var rows = (card.rows || []).map(function (r) {
+    var rows = (card.rows || []).map(function (r, i) {
       return el('tr', { class: String(r.verdict || '') }, [
         el('td', { text: r.said || '' }),
         el('td', { text: r.bank || '—' }),
-        el('td', {}, [el('span', { class: 'stamp', text: r.label || '' })])
+        el('td', {}, [el('span', { class: 'stamp', text: r.label || '', style: 'animation-delay:' + (220 + i * 160) + 'ms' })])
       ]);
     });
     var bad = (card.rows || []).filter(function (r) { return r.verdict === 'CONTRADICTED' || r.verdict === 'RED_FLAG'; }).length;
@@ -289,7 +300,9 @@
     var summary = bad
       ? el('div', { class: 'truth-summary bad', text: lang === 'en' ? bad + ' of ' + card.rows.length + " don't match Hua Nan's records or are dangerous. Hang up." : '有 ' + bad + ' 項和華南紀錄不符或很危險，請掛斷。' })
       : allOk ? el('div', { class: 'truth-summary ok', text: t('和華南的紀錄相符。') }) : null;
-    return el('div', { class: 'truth-card' }, [
+    var fresh = card !== lastCardShown; // animate only the first time this result is shown
+    lastCardShown = card;
+    return el('div', { class: fresh ? 'truth-card enter' : 'truth-card' }, [
       summary,
       el('table', { class: 'truth-table' }, [
         el('thead', {}, [el('tr', {}, [
@@ -516,6 +529,7 @@
     });
   }
 
+  var lastScreenName = null, lastCardShown = null;
   function render() {
     var name = currentScreen();
     var key = JSON.stringify([lang, name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
@@ -523,7 +537,10 @@
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
     root.textContent = '';
-    root.appendChild(make(server));
+    var screenEl = make(server);
+    if (name !== lastScreenName) screenEl.classList.add('screen-enter'); // soft cross-fade when the screen changes
+    lastScreenName = name;
+    root.appendChild(screenEl);
     var banner = smsBanner();
     if (banner) root.appendChild(banner);
     decorateStatusIcons(root);

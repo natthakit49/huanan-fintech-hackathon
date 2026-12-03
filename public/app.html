@@ -117,6 +117,17 @@
   .sms-banner .sms-app { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 18px; color: var(--text-2); }
 
   .footer-rule { text-align: center; font-size: 18px; line-height: 1.6; color: var(--text-2); padding: 16px 16px 24px; }
+  /* motion: press feedback, screen cross-fade, the verdict stamp lands like a seal */
+  .btn.is-pressed, .lang-toggle.is-pressed { transform: scale(.97); filter: brightness(.94); }
+  .screen-enter { animation: screenIn .26s var(--ease); }
+  @keyframes screenIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .truth-card.enter { animation: rise .32s var(--ease); }
+  .truth-card.enter .truth-summary { animation: rise .32s var(--ease) both; animation-delay: .12s; }
+  .truth-card.enter .stamp { animation: seal .34s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes seal { 0% { opacity: 0; transform: scale(1.7) rotate(-8deg); } 70% { opacity: 1; transform: scale(.94) rotate(-2deg); } 100% { opacity: 1; transform: none; } }
+  .sheet-backdrop { animation: fadeIn .2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 </head>
