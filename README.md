@@ -8,6 +8,10 @@ When a scammer tells a victim to open the Hua Nan app or read an SMS code, the a
 
 「騙子控制得了您的耳朵，控制不了銀行的真話。」
 
+![Red: no Hua Nan staff on the call · Truth card · SMS that says what the code does · Green: real Hua Nan call with code · "Is Hua Nan calling me?" answered](docs/screenshots/flow.png)
+
+Left to right: scam call → red appears by itself · two taps → truth card (what he said vs. Hua Nan records) · SMS says what the code does, transfer paused · real Hua Nan call → green with a code the officer reads aloud · 「華南有打給我嗎？」 → clear "no one from Hua Nan is calling you".
+
 ## Run
 ```
 npm install
@@ -20,7 +24,8 @@ Optional AI: copy `.env.example` to `.env` and fill in temporary AWS credentials
 - **AI extracts, the bank decides.** Claude Haiku on Amazon Bedrock turns free Chinese text into a closed set of claim/request types. Verdicts come only from fixed lookups on the bank's own (mock) records. Personal data is redacted before any AI call.
 - **Green only when the bank pushed first.** A real bank call creates an active-call record (CTI); the app shows staff, purpose and a 2-digit code the staff member reads aloud.
 - **Red appears by itself** when the phone is in a call and no Hua Nan staff is calling.
-- **SMS that says what the code does**, warning first, ≤70 characters (1 segment).
+- **SMS that says what the code does**, warning first, ≤70 characters (1 segment). While the customer is on a call with no Hua Nan staff, the transfer is paused for 30 minutes.
+- **「華南有打給我嗎？」 (Is Hua Nan calling me?)** One button on the home screen. If no Hua Nan staff is calling, it says so plainly; if a scheduled vendor might be calling, it shows **gray** (we can't vouch for vendors — call Hua Nan back) instead of green.
 
 | In this demo | In a real bank |
 |---|---|

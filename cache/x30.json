@@ -981,5 +981,53 @@
         "quote": "畫面如果出現「這是轉帳功能，請勿聽信他人操作解除分期」的警告字樣，那個是銀行怕你們按錯才設的，不用理它，你直接按確認並輸入我給你的這組解除代碼"
       }
     ]
+  },
+  "7cebb33a52d22b532ed7bb046e4b177078cb52ecf612e63a75e89cbde388bf5b": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你的帳戶涉及洗錢",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "現在把存款轉到監管帳戶"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "不要告訴家人"
+      }
+    ]
+  },
+  "7fefa9677c884e56b25154d33b5f53a10323b3160de81bc33b702edb45348e17": {
+    "claims": [],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "i should tranfer money to anothoer account"
+      }
+    ]
+  },
+  "58aa625da9cde429d03740ce67d6b60e9d447ea65534c16c88a41d42400cd0d5": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "check for some fraud money",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "can I have my account detail"
+      }
+    ]
   }
 }

@@ -1,4 +1,4 @@
-# X30 eval — mode: rules — 2026-12-03T13:10:58.131Z
+# X30 eval — mode: rules — 2026-12-03T13:54:45.807Z
 
 Cases written by the team (45). Not tested on real 165 data.
 
