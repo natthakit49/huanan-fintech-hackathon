@@ -16,11 +16,14 @@
     "觸發簡訊：轉帳 NT$29,985": "Send SMS: transfer NT$29,985", "觸發簡訊：綁定 Apple Pay": "Send SMS: link Apple Pay",
     "重設 Demo": "Reset demo", "狀態讀取失敗": "Could not read status", "已重設（模擬）": "Reset (simulated)",
     "撥出失敗：": "Call failed: ", "掛斷失敗：": "Hang-up failed: ", "重設失敗：": "Reset failed: ", "觸發簡訊失敗：": "SMS failed: ",
+    "AI 連線正常": "AI connected", "AI 離線 · 使用規則備援": "AI offline · using rule fallback",
+    "客戶手機：通話中（模擬）": "Customer's phone: on a call (simulated)",
     " 字 / ": " chars / ", " 則簡訊": " SMS segment(s)", "（已暫停：通話中且無華南來電）": " (on hold: on a call and no Hua Nan call)"
   };
   function t(zh) { return lang === "en" && EN[zh] != null ? EN[zh] : zh; }
   var STATIC = { "t-sim": "模擬資料", "t-title": "華南客服 Console（模擬）", "t-call": "客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡",
     "btn-call": "撥出", "btn-end": "掛斷", "code-label": "請對客戶唸出此通話驗證碼（模擬）", "t-sms": "詐騙簡訊情境（模擬）",
+    "t-incall": "客戶手機：通話中（模擬）",
     "btn-sms-transfer": "觸發簡訊：轉帳 NT$29,985", "btn-sms-wallet": "觸發簡訊：綁定 Apple Pay", "btn-reset": "重設 Demo" };
   function applyLang() {
     Object.keys(STATIC).forEach(function (id) { if ($(id)) $(id).textContent = t(STATIC[id]); });
@@ -54,13 +57,28 @@
     $("call-info").textContent = active ? t("通話中（模擬）") : "";
   }
 
+  // Quiet status dot for the audience; full details stay in the tooltip for the team.
   function loadHealth() {
     api("GET", "/api/health").then(function (h) {
-      $("health").textContent = "demo_mode: " + h.demo_mode +
-        " ｜ bedrock_configured: " + h.bedrock_configured +
-        " ｜ model: " + (h.model || "-");
-    }).catch(function () { $("health").textContent = t("狀態讀取失敗"); });
+      var ai = h.bedrock_configured && h.demo_mode !== "offline";
+      $("health").className = ai ? "ok" : "warn";
+      $("health").textContent = ai ? t("AI 連線正常") : t("AI 離線 · 使用規則備援");
+      $("health").title = "demo_mode: " + h.demo_mode + " | bedrock_configured: " + h.bedrock_configured + " | model: " + (h.model || "-");
+    }).catch(function () { $("health").className = "warn"; $("health").textContent = t("狀態讀取失敗"); });
   }
+
+  // Customer phone "in a call" switch (simulated OS call state) lives on the console, not on 陳阿嬤's screen.
+  var callToggle = $("in-call");
+  callToggle.onchange = function () {
+    api("POST", "/api/device/call-state", { customer_id: CUSTOMER, in_call: callToggle.checked })
+      .catch(function (e) { msg(e.message); });
+  };
+  function syncCallState() {
+    api("GET", "/api/app/state?customer_id=" + CUSTOMER).then(function (s) {
+      if (document.activeElement !== callToggle) callToggle.checked = !!s.in_call;
+    }).catch(function () {});
+  }
+  setInterval(syncCallState, 1000);
 
   $("btn-call").onclick = function () {
     msg("");
@@ -119,4 +137,5 @@
   applyLang();
   showCall(false);
   loadHealth();
+  syncCallState();
 })();

@@ -150,11 +150,8 @@
           ])
         ]),
         el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('華南有打給我嗎？'), onclick: askDidCall }),
-        el('label', { class: 'sim-toggle', style: 'margin-top:16px' }, [
-          el('span', { text: t('通話中（模擬）') }),
-          toggle
-        ]),
-        el('div', { class: 'footer-rule', style: 'margin-top:8px', text: t('華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。') })
+        // the simulated "in a call" switch now lives on the staff console (not on the customer's screen)
+        el('div', { class: 'footer-rule', style: 'margin-top:16px', text: t('華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。') })
       ])
     ]);
   }
@@ -500,6 +497,25 @@
     return server.screen || 'NONE';
   }
 
+  // Replace the leading text glyphs ✖ ✔ ● (from the screen copy) with one line-icon set.
+  var STATUS_ICONS = {
+    '✖': '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    '✔': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',
+    '●': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'
+  };
+  function decorateStatusIcons(scope) {
+    scope.querySelectorAll('h1, .push-banner > div:last-child').forEach(function (n) {
+      var txt = n.textContent, ch = txt.charAt(0);
+      if (!STATUS_ICONS[ch]) return;
+      n.textContent = txt.slice(1).replace(/^\s+/, '');
+      var ic = document.createElement('span');
+      ic.className = 'status-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + STATUS_ICONS[ch] + '</svg>';
+      n.insertBefore(ic, n.firstChild);
+    });
+  }
+
   function render() {
     var name = currentScreen();
     var key = JSON.stringify([lang, name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
@@ -510,6 +526,7 @@
     root.appendChild(make(server));
     var banner = smsBanner();
     if (banner) root.appendChild(banner);
+    decorateStatusIcons(root);
     var tag = document.querySelector('.sim-tag-corner');
     if (tag) tag.textContent = t('模擬資料');
     root.appendChild(el('button', { class: 'lang-toggle', type: 'button', 'aria-label': 'Language',
