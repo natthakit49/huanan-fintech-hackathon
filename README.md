@@ -4,6 +4,8 @@
 
 > **All data is mock / 所有資料皆為模擬.** No real customer, account or transaction data is used.
 
+▶ **Demo video (1.5 min):** https://youtu.be/Zmr90zHELP0
+
 **中文摘要**
 - 詐騙集團冒充銀行打來，叫被害人「打開華南 App」或「唸簡訊驗證碼」。
 - 我們不聽通話內容，只用華南自己的紀錄回答：現在真的有華南專員在和您通話嗎？他說的事和您的帳戶相符嗎？這組驗證碼真正會做什麼？
