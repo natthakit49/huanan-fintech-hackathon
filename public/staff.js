@@ -3,6 +3,34 @@
   var callId = null;
   var $ = function (id) { return document.getElementById(id); };
 
+  // zh (default) / en — shares the setting with the phone via localStorage
+  var LANG_KEY = "huanan_lang";
+  var lang = "zh";
+  try { lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "zh"; } catch (e) {}
+  var EN = {
+    "模擬資料": "Simulated data", "華南客服 Console（模擬）": "Hua Nan call center console (simulated)",
+    "客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡": "Customer: Mrs. Chen (C001) · Officer: S017 · Reason: replacing an expiring credit card",
+    "撥出": "Call out", "掛斷": "Hang up", "通話中（模擬）": "On the call (simulated)",
+    "請對客戶唸出此通話驗證碼（模擬）": "Read this code to the customer (simulated)",
+    "詐騙簡訊情境（模擬）": "Scam SMS scenarios (simulated)",
+    "觸發簡訊：轉帳 NT$29,985": "Send SMS: transfer NT$29,985", "觸發簡訊：綁定 Apple Pay": "Send SMS: link Apple Pay",
+    "重設 Demo": "Reset demo", "狀態讀取失敗": "Could not read status", "已重設（模擬）": "Reset (simulated)",
+    "撥出失敗：": "Call failed: ", "掛斷失敗：": "Hang-up failed: ", "重設失敗：": "Reset failed: ", "觸發簡訊失敗：": "SMS failed: ",
+    " 字 / ": " chars / ", " 則簡訊": " SMS segment(s)", "（已暫停：通話中且無華南來電）": " (on hold: on a call and no Hua Nan call)"
+  };
+  function t(zh) { return lang === "en" && EN[zh] != null ? EN[zh] : zh; }
+  var STATIC = { "t-sim": "模擬資料", "t-title": "華南客服 Console（模擬）", "t-call": "客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡",
+    "btn-call": "撥出", "btn-end": "掛斷", "code-label": "請對客戶唸出此通話驗證碼（模擬）", "t-sms": "詐騙簡訊情境（模擬）",
+    "btn-sms-transfer": "觸發簡訊：轉帳 NT$29,985", "btn-sms-wallet": "觸發簡訊：綁定 Apple Pay", "btn-reset": "重設 Demo" };
+  function applyLang() {
+    Object.keys(STATIC).forEach(function (id) { if ($(id)) $(id).textContent = t(STATIC[id]); });
+    $("btn-lang").textContent = lang === "en" ? "中文" : "EN";
+    document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
+    if ($("call-info").textContent) $("call-info").textContent = t("通話中（模擬）");
+  }
+  function setLang(next) { lang = next; try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} applyLang(); }
+  window.addEventListener("storage", function (e) { if (e.key === LANG_KEY) { lang = e.newValue === "en" ? "en" : "zh"; applyLang(); } });
+
   function api(method, url, body) {
     return fetch(url, {
       method: method,
@@ -23,7 +51,7 @@
     $("btn-end").disabled = !active;
     $("code-box").style.display = active && code ? "block" : "none";
     $("code").textContent = code || "";
-    $("call-info").textContent = active ? "通話中（模擬）" : "";
+    $("call-info").textContent = active ? t("通話中（模擬）") : "";
   }
 
   function loadHealth() {
@@ -31,7 +59,7 @@
       $("health").textContent = "demo_mode: " + h.demo_mode +
         " ｜ bedrock_configured: " + h.bedrock_configured +
         " ｜ model: " + (h.model || "-");
-    }).catch(function () { $("health").textContent = "狀態讀取失敗"; });
+    }).catch(function () { $("health").textContent = t("狀態讀取失敗"); });
   }
 
   $("btn-call").onclick = function () {
@@ -40,7 +68,7 @@
       .then(function (c) {
         callId = c.call_id;
         showCall(true, c.spoken_code);
-      }).catch(function (e) { msg("撥出失敗：" + e.message); });
+      }).catch(function (e) { msg(t("撥出失敗：") + e.message); });
   };
 
   $("btn-end").onclick = function () {
@@ -48,7 +76,7 @@
     msg("");
     api("POST", "/api/calls/" + encodeURIComponent(callId) + "/end")
       .then(function () { callId = null; showCall(false); })
-      .catch(function (e) { msg("掛斷失敗：" + e.message); });
+      .catch(function (e) { msg(t("掛斷失敗：") + e.message); });
   };
 
   $("btn-reset").onclick = function () {
@@ -60,8 +88,8 @@
       .then(function () {
         try { localStorage.removeItem("huanan_sms"); } catch (e) {}
         $("sms-info").textContent = "";
-        callId = null; showCall(false); msg("已重設（模擬）"); $("msg").className = "c-green"; })
-      .catch(function (e) { $("msg").className = "c-red"; msg("重設失敗：" + e.message); });
+        callId = null; showCall(false); msg(t("已重設（模擬）")); $("msg").className = "c-green"; })
+      .catch(function (e) { $("msg").className = "c-red"; msg(t("重設失敗：") + e.message); });
   };
 
   // ---------- SMS triggers (R6.3) ----------
@@ -75,18 +103,20 @@
         $("sms-info").innerHTML = "";
         var c = document.createElement("div");
         c.className = "counter";
-        c.textContent = r.chars + " 字 / " + r.segments + " 則簡訊" + (r.held ? "（已暫停：通話中且無華南來電）" : "");
+        c.textContent = r.chars + t(" 字 / ") + r.segments + t(" 則簡訊") + (r.held ? t("（已暫停：通話中且無華南來電）") : "");
         var t = document.createElement("div");
         t.textContent = r.sms_text;
         $("sms-info").appendChild(c);
         $("sms-info").appendChild(t);
       })
-      .catch(function (e) { $("msg").className = "c-red"; msg("觸發簡訊失敗：" + e.message); });
+      .catch(function (e) { $("msg").className = "c-red"; msg(t("觸發簡訊失敗：") + e.message); });
   }
 
   $("btn-sms-transfer").onclick = function () { triggerSms("TRANSFER_OVER_LIMIT", { amount: 29985 }); };
   $("btn-sms-wallet").onclick = function () { triggerSms("CARD_BIND_WALLET", { wallet: "Apple Pay" }); };
 
+  $("btn-lang").onclick = function () { setLang(lang === "en" ? "zh" : "en"); };
+  applyLang();
   showCall(false);
   loadHealth();
 })();

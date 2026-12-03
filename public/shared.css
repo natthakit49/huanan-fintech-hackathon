@@ -96,3 +96,6 @@ body {
   color: var(--muted);
   background: none;
 }
+
+/* English UI: a Latin face first, so quotes and apostrophes are not drawn full-width by the CJK font */
+:lang(en) body { font-family: "Segoe UI", "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif; }

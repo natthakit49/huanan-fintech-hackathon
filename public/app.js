@@ -14,6 +14,63 @@
   var lastKey = '';         // avoid re-rendering identical state (keeps focus/clicks stable)
   var toggleBusy = false;
 
+  // ---------- language: zh (default, team design doc) / en (for international judges) ----------
+  var LANG_KEY = 'huanan_lang';
+  var lang = 'zh';
+  try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch (e) {}
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+  var EN = {
+    '華南行動銀行': 'Hua Nan Mobile Banking', '帳戶總覽': 'Accounts', '活期存款餘額': 'Savings balance',
+    '轉帳': 'Transfer', '帳戶明細': 'Statements', '信用卡': 'Credit cards', '繳費': 'Pay bills',
+    '華南有打給我嗎？': 'Is Hua Nan calling me?', '通話中（模擬）': 'On a call (simulated)',
+    '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。': 'When Hua Nan calls you, this app always notifies you first. No notification? Hang up and call back.',
+    '● 無法確認這通電話': '● We can\u2019t verify this call',
+    '華南無法確認其他機關或其他銀行的案件。': 'Hua Nan can\u2019t verify cases of other agencies or banks.',
+    '但不管是誰，都不會在電話中要您轉帳或唸驗證碼。': 'But whoever it is, nobody will ask you to transfer money or read out a code on the phone.',
+    '掛斷，用 App 回撥華南': 'Hang up and call Hua Nan from the app',
+    '撥打華南客服（模擬）': 'Calling Hua Nan customer service (simulated)', '打 165': 'Call 165',
+    '撥打 165（模擬）': 'Calling 165 (simulated)', '回首頁': 'Back to home', '重新選擇': 'Choose again',
+    '請先貼上或輸入對方說的話。': 'Paste or type what the caller said first.',
+    '例如：對方說我的帳戶有問題，要我配合操作…': 'e.g. He says my account has a problem and I must do as he says…',
+    '查詢中…': 'Checking…', '查真話': 'Check the truth',
+    '貼上對方說的話或收到的訊息': 'Paste what the caller said, or a message you got',
+    '他說他是…': 'He says he is…', '他要我…': 'He wants me to…', '載入中…': 'Loading…', '取消': 'Cancel',
+    '查詢中，請稍候幾秒…': 'Checking, this takes a few seconds…',
+    '暫時無法查詢。請直接掛斷，打給華南確認。': 'Can\u2019t check right now. Hang up and call Hua Nan to confirm.',
+    '他說': 'He says', '華南看到': 'Hua Nan sees', '結果': 'Result',
+    '掛斷，打給華南確認': 'Hang up and call Hua Nan', '打 165 反詐騙': 'Call 165 anti-fraud line',
+    '✖ 華南系統中，目前沒有專員在和您通話。': '✖ No Hua Nan officer is on a call with you right now.',
+    '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。': 'Whether he says he is the bank, the police or a prosecutor, none of them will ask you to use an ATM or an app, or ask for your SMS code.',
+    '有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。': 'If someone told you \u201cthe app turning red is normal\u201d, that is a scam.',
+    '這不是您的錯，騙子很專業。': 'This is not your fault. Scammers are professionals.',
+    '他說了什麼？': 'What did he say?', '他說他是：': 'He says he is: ', '他要我：': 'He wants me to: ',
+    '模擬推播': 'Simulated push', '✔ 華南銀行正在和您通話': '✔ Hua Nan Bank is on the line with you',
+    '專員：': 'Officer: ', '（': ' (', '・': ' · ', '）': ')', '來電事由：': 'Reason for the call: ',
+    '確認碼': 'Confirmation code',
+    '請「他唸給您聽」。您不用唸任何號碼給任何人。': 'He reads the code to you. You never read any number to anyone.',
+    '他唸不出來？直接掛斷。': 'He can\u2019t say it? Hang up.',
+    '掛斷，改打華南客服': 'Hang up and call Hua Nan customer service',
+    '模擬簡訊': 'Simulated SMS', '簡訊': 'SMS', '關閉': 'Close', '這項操作': 'this action',
+    '這筆「': 'This \u201c', '」已暫停 30 分鐘。': '\u201d is on hold for 30 minutes.',
+    '因為您正在通話中，而華南沒有人在跟您通話。': 'Because you are on a call, and nobody from Hua Nan is calling you.',
+    '如果是您本人要操作，請掛斷後打給華南解除。': 'If this really is you, hang up and call Hua Nan to release it.',
+    '模擬資料': 'Simulated data'
+  };
+  function t(zh) { return lang === 'en' && EN[zh] != null ? EN[zh] : zh; }
+  function en(obj, key) { return lang === 'en' && obj && obj[key + '_en'] ? obj[key + '_en'] : (obj ? obj[key] : ''); }
+  var lastQuery = null; // {buttons:[...]} or {text}, re-run in the new language on switch
+  function setLang(next) {
+    lang = next;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    buttonsData = null;
+    if (lastQuery && card && !cardLoading) rerunQuery();
+    lastKey = ''; render();
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key === LANG_KEY) setLang(e.newValue === 'en' ? 'en' : 'zh');
+  });
+
   function el(tag, attrs, children) {
     var n = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
@@ -60,47 +117,47 @@
 
     return el('div', { class: 'home' }, [
       el('div', { class: 'topbar' }, [
-        '華南行動銀行',
-        el('small', { text: '帳戶總覽' })
+        t('華南行動銀行'),
+        el('small', { text: t('帳戶總覽') })
       ]),
       el('div', { class: 'content' }, [
         el('div', { class: 'card' }, [
-          el('div', { class: 'label', text: '活期存款餘額' }),
+          el('div', { class: 'label', text: t('活期存款餘額') }),
           el('div', { class: 'amount', text: 'NT$ 128,560' })
         ]),
         el('div', { class: 'grid' }, [
-          el('div', { class: 'tile', text: '轉帳' }),
-          el('div', { class: 'tile', text: '帳戶明細' }),
-          el('div', { class: 'tile', text: '信用卡' }),
-          el('div', { class: 'tile', text: '繳費' })
+          el('div', { class: 'tile', text: t('轉帳') }),
+          el('div', { class: 'tile', text: t('帳戶明細') }),
+          el('div', { class: 'tile', text: t('信用卡') }),
+          el('div', { class: 'tile', text: t('繳費') })
         ]),
-        el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: '華南有打給我嗎？', onclick: askDidCall }),
+        el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('華南有打給我嗎？'), onclick: askDidCall }),
         el('label', { class: 'sim-toggle', style: 'margin-top:16px' }, [
-          el('span', { text: '通話中（模擬）' }),
+          el('span', { text: t('通話中（模擬）') }),
           toggle
         ]),
-        el('div', { class: 'footer-rule', style: 'margin-top:8px', text: '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。' })
+        el('div', { class: 'footer-rule', style: 'margin-top:8px', text: t('華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。') })
       ])
     ]);
   }
 
   function grayScreen() {
     return el('div', { class: 'full bg-gray' }, [
-      el('h1', { text: '● 無法確認這通電話' }),
-      el('p', { text: '華南無法確認其他機關或其他銀行的案件。' }),
-      el('p', { text: '但不管是誰，都不會在電話中要您轉帳或唸驗證碼。' }),
+      el('h1', { text: t('● 無法確認這通電話') }),
+      el('p', { text: t('華南無法確認其他機關或其他銀行的案件。') }),
+      el('p', { text: t('但不管是誰，都不會在電話中要您轉帳或唸驗證碼。') }),
       server.screen === 'RED' && cardAllUnverifiable() ? truthCard() : null,
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', type: 'button', text: '掛斷，用 App 回撥華南',
-        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
-      el('button', { class: 'btn btn-outline-white', type: 'button', text: '打 165',
-        onclick: function () { simDial('撥打 165（模擬）'); } }),
+      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，用 App 回撥華南'),
+        onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165'),
+        onclick: function () { simDial(t('撥打 165（模擬）')); } }),
       server.screen === 'NONE'
-        ? el('button', { class: 'btn btn-outline-white', type: 'button', text: '回首頁', onclick: goHome })
+        ? el('button', { class: 'btn btn-outline-white', type: 'button', text: t('回首頁'), onclick: goHome })
         : null,
       server.screen === 'RED' && cardAllUnverifiable()
-        ? el('button', { class: 'btn btn-outline-white', type: 'button', text: '重新選擇',
+        ? el('button', { class: 'btn btn-outline-white', type: 'button', text: t('重新選擇'),
             onclick: function () { sheet = null; picked = { who: null, wants: null }; card = null; cardSeq++; lastKey = ''; render(); } })
         : null
     ]);
@@ -116,7 +173,7 @@
 
   function loadButtons() {
     if (buttonsData) return;
-    api('GET', '/api/x30/buttons').then(function (b) { buttonsData = b; lastKey = ''; render(); })
+    api('GET', '/api/x30/buttons?lang=' + lang).then(function (b) { buttonsData = b; lastKey = ''; render(); })
       .catch(function () {});
   }
 
@@ -131,7 +188,7 @@
     card = null;
     if (!ids.length) { render(); return; }
     cardLoading = true;
-    api('POST', '/api/x30', { customer_id: CUSTOMER_ID, buttons: ids })
+    (lastQuery = { buttons: ids }, api('POST', '/api/x30', { customer_id: CUSTOMER_ID, buttons: ids, lang: lang }))
       .then(function (r) { if (seq !== cardSeq) return; card = r && r.rows ? r : { error: true }; })
       .catch(function () { if (seq === cardSeq) card = { error: true }; })
       .then(function () { if (seq !== cardSeq) return; cardLoading = false; window.PhoneApp.lastX30 = card; lastKey = ''; render(); });
@@ -144,14 +201,14 @@
 
   function askText() {
     var text = freeText.trim();
-    if (!text) { freeHint = '請先貼上或輸入對方說的話。'; lastKey = ''; render(); return; }
+    if (!text) { freeHint = t('請先貼上或輸入對方說的話。'); lastKey = ''; render(); return; }
     if (cardLoading) return;
     freeHint = '';
     sheet = null;
     var seq = ++cardSeq;
     card = null;
     cardLoading = true;
-    api('POST', '/api/x30', { customer_id: CUSTOMER_ID, text: text, live: true })
+    (lastQuery = { text: text }, api('POST', '/api/x30', { customer_id: CUSTOMER_ID, text: text, live: true, lang: lang }))
       .then(function (r) { if (seq !== cardSeq) return; card = r && r.rows ? r : { error: true }; })
       .catch(function () { if (seq === cardSeq) card = { error: true }; })
       .then(function () { if (seq !== cardSeq) return; cardLoading = false; window.PhoneApp.lastX30 = card; lastKey = ''; render(); });
@@ -160,14 +217,14 @@
   }
 
   function freeTextBox() {
-    var ta = el('textarea', { id: 'free-text', rows: '3', placeholder: '例如：對方說我的帳戶有問題，要我配合操作…' });
+    var ta = el('textarea', { id: 'free-text', rows: '3', placeholder: t('例如：對方說我的帳戶有問題，要我配合操作…') });
     ta.value = freeText;
     ta.addEventListener('input', function () { freeText = ta.value; });
     var btn = el('button', { class: 'btn btn-white', id: 'btn-ask-text', type: 'button',
-      text: cardLoading ? '查詢中…' : '查真話', onclick: askText });
+      text: cardLoading ? t('查詢中…') : t('查真話'), onclick: askText });
     if (cardLoading) btn.disabled = true;
     return el('div', { class: 'free-box' }, [
-      el('label', { for: 'free-text', text: '貼上對方說的話或收到的訊息' }),
+      el('label', { for: 'free-text', text: t('貼上對方說的話或收到的訊息') }),
       ta,
       freeHint ? el('div', { class: 'free-hint', text: freeHint }) : null,
       btn
@@ -176,19 +233,19 @@
 
   function sheetView() {
     var items = (buttonsData && buttonsData[sheet]) || [];
-    var title = sheet === 'who' ? '他說他是…' : '他要我…';
+    var title = sheet === 'who' ? t('他說他是…') : t('他要我…');
     var list = items.length
       ? items.map(function (b) {
           return el('button', { class: 'btn btn-white sheet-opt', type: 'button', text: b.label,
             onclick: function () { pick(sheet, b.id); } });
         })
-      : [el('p', { text: '載入中…' })];
+      : [el('p', { text: t('載入中…') })];
     return el('div', { class: 'sheet-wrap' }, [
       el('div', { class: 'sheet-backdrop', onclick: function () { openSheet(null); } }),
       el('div', { class: 'sheet' }, [
         el('h2', { text: title })
       ].concat(list, [
-        el('button', { class: 'btn btn-light', type: 'button', text: '取消', onclick: function () { openSheet(null); } })
+        el('button', { class: 'btn btn-light', type: 'button', text: t('取消'), onclick: function () { openSheet(null); } })
       ]))
     ]);
   }
@@ -201,10 +258,10 @@
 
   function truthCard() {
     if (cardLoading) return el('div', { class: 'truth-card loading', role: 'status' }, [
-      el('span', { class: 'spinner' }), el('span', { text: '查詢中，請稍候幾秒…' })
+      el('span', { class: 'spinner' }), el('span', { text: t('查詢中，請稍候幾秒…') })
     ]);
     if (!card) return null;
-    if (card.error) return el('div', { class: 'truth-card' }, [el('p', { text: '暫時無法查詢。請直接掛斷，打給華南確認。' })]);
+    if (card.error) return el('div', { class: 'truth-card' }, [el('p', { text: t('暫時無法查詢。請直接掛斷，打給華南確認。') })]);
     var rows = (card.rows || []).map(function (r) {
       return el('tr', { class: String(r.verdict || '') }, [
         el('td', { text: r.said || '' }),
@@ -215,7 +272,7 @@
     return el('div', { class: 'truth-card' }, [
       el('table', { class: 'truth-table' }, [
         el('thead', {}, [el('tr', {}, [
-          el('th', { text: '他說' }), el('th', { text: '華南看到' }), el('th', { text: '結果' })
+          el('th', { text: t('他說') }), el('th', { text: t('華南看到') }), el('th', { text: t('結果') })
         ])]),
         el('tbody', {}, rows)
       ]),
@@ -223,12 +280,21 @@
     ]);
   }
 
+  function rerunQuery() {
+    var q = lastQuery, seq = ++cardSeq;
+    cardLoading = true;
+    api('POST', '/api/x30', q.buttons ? { customer_id: CUSTOMER_ID, buttons: q.buttons, lang: lang } : { customer_id: CUSTOMER_ID, text: q.text, live: true, lang: lang })
+      .then(function (r) { if (seq === cardSeq) card = r && r.rows ? r : { error: true }; })
+      .catch(function () { if (seq === cardSeq) card = { error: true }; })
+      .then(function () { if (seq !== cardSeq) return; cardLoading = false; lastKey = ''; render(); });
+  }
+
   function callButtons() {
     return [
-      el('button', { class: 'btn btn-white', id: 'btn-callback', type: 'button', text: '掛斷，打給華南確認',
-        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
-      el('button', { class: 'btn btn-outline-white', id: 'btn-165', type: 'button', text: '打 165 反詐騙',
-        onclick: function () { simDial('撥打 165（模擬）'); } })
+      el('button', { class: 'btn btn-white', id: 'btn-callback', type: 'button', text: t('掛斷，打給華南確認'),
+        onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
+      el('button', { class: 'btn btn-outline-white', id: 'btn-165', type: 'button', text: t('打 165 反詐騙'),
+        onclick: function () { simDial(t('撥打 165（模擬）')); } })
     ];
   }
 
@@ -237,19 +303,19 @@
     var whoL = labelOf('who'), wantsL = labelOf('wants');
     var showCard = cardLoading || !!card;
     return el('div', { class: 'full bg-red' }, [
-      el('h1', { text: '✖ 華南系統中，目前沒有專員在和您通話。' }),
-      el('p', { text: '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。' }),
-      el('p', { text: '有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。' }),
-      el('p', { text: '這不是您的錯，騙子很專業。' }),
+      el('h1', { text: t('✖ 華南系統中，目前沒有專員在和您通話。') }),
+      el('p', { text: t('不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。') }),
+      el('p', { text: t('有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。') }),
+      el('p', { text: t('這不是您的錯，騙子很專業。') }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
       showCard ? null : callButtons(),
-      el('p', { class: 'ask', text: '他說了什麼？' }),
+      el('p', { class: 'ask', text: t('他說了什麼？') }),
 
       el('div', { class: 'ask-row' }, [
         el('button', { class: 'btn btn-outline-white', id: 'btn-who', type: 'button',
-          text: whoL ? '他說他是：' + whoL : '他說他是…', onclick: function () { openSheet('who'); } }),
+          text: whoL ? t('他說他是：') + whoL : t('他說他是…'), onclick: function () { openSheet('who'); } }),
         el('button', { class: 'btn btn-outline-white', id: 'btn-wants', type: 'button',
-          text: wantsL ? '他要我：' + wantsL : '他要我…', onclick: function () { openSheet('wants'); } })
+          text: wantsL ? t('他要我：') + wantsL : t('他要我…'), onclick: function () { openSheet('wants'); } })
       ]),
       freeTextBox(),
       showCard ? truthCard() : null,
@@ -291,24 +357,24 @@
     if (!greenBannerDone) {
       return el('div', { class: 'push-stage' }, [
         el('div', { class: 'push-banner', id: 'push-banner' }, [
-          el('span', { class: 'sim-tag', text: '模擬推播' }),
-          el('div', { class: 'push-title', text: '華南行動銀行' }),
-          el('div', { text: '✔ 華南銀行正在和您通話' })
+          el('span', { class: 'sim-tag', text: t('模擬推播') }),
+          el('div', { class: 'push-title', text: t('華南行動銀行') }),
+          el('div', { text: t('✔ 華南銀行正在和您通話') })
         ])
       ]);
     }
     return el('div', { class: 'full bg-green', id: 'green-screen' }, [
-      el('h1', { text: '✔ 華南銀行正在和您通話' }),
-      el('p', { text: '專員：' + (st.display || '') + '（' + (st.badge || '') + '・' + (st.dept || '') + '）' }),
-      el('p', { text: '來電事由：' + (s.purpose || '') }),
-      el('div', { class: 'code-label', text: '確認碼' }),
+      el('h1', { text: t('✔ 華南銀行正在和您通話') }),
+      el('p', { text: t('專員：') + (en(st, 'display') || '') + t('（') + (st.badge || '') + t('・') + (en(st, 'dept') || '') + t('）') }),
+      el('p', { text: t('來電事由：') + (en(s, 'purpose') || '') }),
+      el('div', { class: 'code-label', text: t('確認碼') }),
       el('div', { class: 'big-code', id: 'green-code', text: String(s.code == null ? '' : s.code) }),
-      el('p', { text: '請「他唸給您聽」。您不用唸任何號碼給任何人。' }),
-      el('p', { text: '他唸不出來？直接掛斷。' }),
+      el('p', { text: t('請「他唸給您聽」。您不用唸任何號碼給任何人。') }),
+      el('p', { text: t('他唸不出來？直接掛斷。') }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', id: 'btn-green-hangup', type: 'button', text: '掛斷，改打華南客服',
-        onclick: function () { simDial('撥打華南客服（模擬）'); } })
+      el('button', { class: 'btn btn-white', id: 'btn-green-hangup', type: 'button', text: t('掛斷，改打華南客服'),
+        onclick: function () { simDial(t('撥打華南客服（模擬）')); } })
     ]);
   }
 
@@ -347,28 +413,28 @@
     var cls = smsFresh ? 'sms-banner enter' : 'sms-banner';
     smsFresh = false;
     return el('div', { class: cls, id: 'sms-banner', role: 'alert' }, [
-      el('span', { class: 'sim-tag', text: '模擬簡訊' }),
-      el('div', { class: 'sms-from', text: '簡訊' }),
+      el('span', { class: 'sim-tag', text: t('模擬簡訊') }),
+      el('div', { class: 'sms-from', text: t('簡訊') }),
       el('div', { class: 'sms-text', text: sms.sms_text }),
-      sms.app_text ? el('div', { class: 'sms-app', text: sms.app_text }) : null,
-      el('button', { class: 'btn btn-light', type: 'button', text: '關閉',
+      sms.app_text ? el('div', { class: 'sms-app', text: en(sms, 'app_text') }) : null,
+      el('button', { class: 'btn btn-light', type: 'button', text: t('關閉'),
         onclick: function () { smsShown = false; lastKey = ''; render(); } })
     ]);
   }
 
   function holdScreen(s) {
     var h = s.hold || {};
-    var label = (sms && sms.action_label) || ACTION_LABEL[h.action_code] || '這項操作';
+    var label = (sms && en(sms, 'action_label')) || (lang === 'en' ? '' : ACTION_LABEL[h.action_code]) || t('這項操作');
     return el('div', { class: 'full bg-red', id: 'hold-screen' }, [
-      el('h1', { text: '這筆「' + label + '」已暫停 30 分鐘。' }),
-      el('p', { text: '因為您正在通話中，而華南沒有人在跟您通話。' }),
-      el('p', { text: '如果是您本人要操作，請掛斷後打給華南解除。' }),
+      el('h1', { text: t('這筆「') + label + t('」已暫停 30 分鐘。') }),
+      el('p', { text: t('因為您正在通話中，而華南沒有人在跟您通話。') }),
+      el('p', { text: t('如果是您本人要操作，請掛斷後打給華南解除。') }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', type: 'button', text: '掛斷，打給華南確認',
-        onclick: function () { simDial('撥打華南客服（模擬）'); } }),
-      el('button', { class: 'btn btn-outline-white', type: 'button', text: '打 165 反詐騙',
-        onclick: function () { simDial('撥打 165（模擬）'); } })
+      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，打給華南確認'),
+        onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165 反詐騙'),
+        onclick: function () { simDial(t('撥打 165（模擬）')); } })
     ]);
   }
 
@@ -411,7 +477,7 @@
 
   function render() {
     var name = currentScreen();
-    var key = JSON.stringify([name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
+    var key = JSON.stringify([lang, name, server, dialMsg, sheet, picked, !!buttonsData, card, cardLoading, greenBannerDone, freeHint, sms, smsShown]);
     if (key === lastKey) return;
     lastKey = key;
     var make = SCREENS[name] || SCREENS.NONE;
@@ -419,6 +485,10 @@
     root.appendChild(make(server));
     var banner = smsBanner();
     if (banner) root.appendChild(banner);
+    var tag = document.querySelector('.sim-tag-corner');
+    if (tag) tag.textContent = t('模擬資料');
+    root.appendChild(el('button', { class: 'lang-toggle', type: 'button', 'aria-label': 'Language',
+      text: lang === 'en' ? '中文' : 'EN', onclick: function () { setLang(lang === 'en' ? 'zh' : 'en'); } }));
   }
 
   function poll() {

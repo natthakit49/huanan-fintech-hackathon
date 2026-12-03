@@ -3,7 +3,7 @@
     "customer_id": "C001",
     "installments": [],
     "loan_applications": [],
-    "card_bindings": [{ "card_last4": "8821", "wallet": "Apple Pay", "device": "iPhone 舊機" }],
+    "card_bindings": [{ "card_last4": "8821", "wallet": "Apple Pay", "device": "iPhone 舊機", "device_en": "old iPhone" }],
     "account_status": "NORMAL"
   }
 ]

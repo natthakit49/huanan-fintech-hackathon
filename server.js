@@ -15,12 +15,13 @@ const path = require('path');
 const express = require('express');
 const store = require('./lib/db');
 const { db, now, customer, staff, activeCall, deviceState, activeHold } = store;
-const { BUTTONS, ACTION_CODES } = require('./lib/enums');
+const { BUTTONS, ACTION_CODES, buttonsFor } = require('./lib/enums');
 const { redact } = require('./lib/redact');
 const fallback = require('./lib/fallback');
 const bedrock = require('./lib/bedrock');
 const cache = require('./lib/cache');
-const { judge } = require('./lib/lookup');
+const { judge, pickLang } = require('./lib/lookup');
+const PURPOSE_EN = { '信用卡到期換卡': 'Replacing your expiring credit card' };
 const otp = require('./lib/otpTemplates');
 const risk = require('./lib/risk');
 
@@ -92,8 +93,9 @@ app.get('/api/app/state', (req, res) => {
     screen = 'GREEN';
     body = {
       call_id: cti.call_id,
-      staff: { display: s.display, badge: s.badge, dept: s.dept },
+      staff: { display: s.display, badge: s.badge, dept: s.dept, display_en: s.display_en, dept_en: s.dept_en },
       purpose: cti.purpose,
+      purpose_en: PURPOSE_EN[cti.purpose] || cti.purpose,
       code: cti.spoken_code,
       push: { sent_at: cti.push_sent_at, simulated: true },
     };
@@ -107,7 +109,7 @@ app.get('/api/app/state', (req, res) => {
 });
 
 // ---------- 真話卡 (X30) ----------
-app.get('/api/x30/buttons', (req, res) => res.json(BUTTONS));
+app.get('/api/x30/buttons', (req, res) => res.json(buttonsFor(pickLang(req.query.lang))));
 
 async function extractText(text, forceLive) {
   const mode = forceLive ? 'live' : DEMO_MODE();
@@ -129,11 +131,15 @@ async function extractText(text, forceLive) {
   return { extracted: fallback.extract(red.text), source: 'rules', ms: Date.now() - t0, redacted: red.removed };
 }
 
-const BADGE = { ai: (ms) => `AI 擷取 · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · 快取', rules: () => '規則備援', buttons: () => '按鈕' };
+const BADGE = {
+  zh: { ai: (ms) => `AI 擷取 · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · 快取', rules: () => '規則備援', buttons: () => '按鈕' },
+  en: { ai: (ms) => `AI extracted · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · cached', rules: () => 'Rule fallback', buttons: () => 'Buttons' },
+};
 
 app.post('/api/x30', async (req, res) => {
   const cid = needCustomer(req, res); if (!cid) return;
   const { text, buttons, live } = req.body;
+  const lang = pickLang(req.body.lang);
   if (Array.isArray(buttons) && buttons.length) {
     const all = [...BUTTONS.who, ...BUTTONS.wants];
     const picked = buttons.map((id) => all.find((b) => b.id === id)).filter(Boolean);
@@ -141,17 +147,17 @@ app.post('/api/x30', async (req, res) => {
     const rows = [];
     for (const b of picked) {
       const ex = { claims: (b.claims || []).map((type) => ({ type, quote: b.label })), requests: (b.requests || []).map((type) => ({ type, quote: b.label })) };
-      rows.push(...judge(cid, ex, () => b.said));
+      rows.push(...judge(cid, ex, () => (lang === 'en' ? b.said_en : b.said), lang));
     }
-    return res.json({ rows: dedupe(rows), source: 'buttons', badge: BADGE.buttons(), ms: 0 });
+    return res.json({ rows: dedupe(rows), source: 'buttons', badge: BADGE[lang].buttons(), ms: 0 });
   }
   if (!text || typeof text !== 'string') return bad(res, 'text or buttons required');
   const out = await extractText(text.slice(0, 2000), Boolean(live));
   res.json({
-    rows: judge(cid, out.extracted),
+    rows: judge(cid, out.extracted, null, lang),
     extracted: out.extracted,
     source: out.source,
-    badge: BADGE[out.source](out.ms),
+    badge: BADGE[lang][out.source](out.ms),
     ms: out.ms,
     redacted: out.redacted,
     ...(out.ai_error ? { ai_error: out.ai_error } : {}),
@@ -178,7 +184,7 @@ app.post('/api/otp/request', (req, res) => {
   };
   db.otp_events.push(ev);
   const r = risk.evaluate(cid, action_code);
-  res.json({ otp_id: ev.otp_id, action_code, held: r.held, hold: r.hold, signals: r.signals, ...otp.build(action_code, ev.params, ev.code), action_label: otp.ACTION_LABEL[action_code] });
+  res.json({ otp_id: ev.otp_id, action_code, held: r.held, hold: r.hold, signals: r.signals, ...otp.build(action_code, ev.params, ev.code), action_label: otp.ACTION_LABEL[action_code], action_label_en: otp.ACTION_LABEL_EN[action_code] });
 });
 
 app.get('/api/otp/:id/message', (req, res) => {

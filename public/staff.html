@@ -28,15 +28,17 @@
   #sms-info { margin-top: 12px; font-size: 16px; color: var(--text-2); word-break: break-all; }
   #sms-info .counter { font-family: Consolas, "Cascadia Mono", monospace; font-weight: 400; color: var(--muted); }
   #msg { margin-top: 8px; min-height: 1.5em; }
+  .lang-toggle { position: absolute; top: 8px; right: 112px; min-height: 0; height: 28px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--text-2); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; }
 </style>
 </head>
 <body style="position:relative">
-  <span class="sim-tag sim-tag-corner">模擬資料</span>
-  <h1>華南客服 Console（模擬）</h1>
+  <span class="sim-tag sim-tag-corner" id="t-sim">模擬資料</span>
+  <button id="btn-lang" type="button" class="lang-toggle">EN</button>
+  <h1 id="t-title">華南客服 Console（模擬）</h1>
   <div id="health">狀態讀取中…</div>
 
   <div class="panel">
-    <div>客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡</div>
+    <div id="t-call">客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡</div>
     <div class="row" style="margin-top:12px">
       <button id="btn-call">撥出</button>
       <button id="btn-end" disabled>掛斷</button>
@@ -50,7 +52,7 @@
   </div>
 
   <div class="panel">
-    <div>詐騙簡訊情境（模擬）</div>
+    <div id="t-sms">詐騙簡訊情境（模擬）</div>
     <div class="row" style="margin-top:12px">
       <button id="btn-sms-transfer" class="btn-sms">觸發簡訊：轉帳 NT$29,985</button>
       <button id="btn-sms-wallet" class="btn-sms">觸發簡訊：綁定 Apple Pay</button>
