@@ -229,3 +229,7 @@ logs/
 # lib/ holds our Node backend modules — must be tracked (Python template ignores it)
 !lib/
 
+
+# internal team notes (kept locally)
+TEAM_PLAN.md
+NOTES-for-backend.md

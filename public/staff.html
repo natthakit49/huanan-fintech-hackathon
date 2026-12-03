@@ -28,7 +28,7 @@
   #btn-reset { background: var(--card); color: var(--text-2); border-color: var(--line-strong); font-size: 16px; min-height: 40px; padding: 4px 16px; }
   #call-info { margin-top: 12px; color: var(--text-2); }
   #code-box { display: none; margin-top: 16px; padding: 16px; text-align: center; background: var(--raised); border-radius: 12px; }
-  #code-label { font-size: 16px; color: var(--muted); }
+  #code-label { font-size: 16px; color: var(--muted); margin-bottom: 8px; }
   #code { font-size: 96px; font-weight: 600; letter-spacing: 16px; line-height: 1.1; padding-left: 16px; color: var(--text); }
   .btn-sms { background: var(--card); color: var(--text); border-color: var(--line-strong); font-size: 16px; }
   #sms-info { margin-top: 12px; font-size: 16px; color: var(--text-2); word-break: break-all; }
@@ -46,14 +46,14 @@
   <label class="panel incall-row"><span id="t-incall">客戶手機：通話中（模擬）</span><input type="checkbox" id="in-call"></label>
 
   <div class="panel">
-    <div id="t-call">客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡</div>
+    <div id="t-call">客戶：陳阿嬤（C001）　專員：林專員（#A12）　事由：信用卡到期換卡</div>
     <div class="row" style="margin-top:12px">
       <button id="btn-call">撥出</button>
       <button id="btn-end" disabled>掛斷</button>
     </div>
     <div id="call-info"></div>
     <div id="code-box">
-      <div id="code-label">請對客戶唸出此通話驗證碼（模擬）</div>
+      <div id="code-label">請對客戶唸出此通話確認碼（模擬）</div>
       <div id="code"></div>
     </div>
     <div id="msg" class="c-red"></div>

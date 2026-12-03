@@ -1,4 +1,4 @@
-"""Quick check that this machine can reach Amazon Bedrock with the hackathon AWS account.
+﻿"""Quick check that this machine can reach Amazon Bedrock with the hackathon AWS account.
 
 Usage (PowerShell, after pasting the AWS CLI credentials from Workshop Studio):
     python test_bedrock.py --list            # show model / inference-profile IDs you can use
@@ -17,7 +17,7 @@ import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
 
-def load_dotenv(path: Path = Path(__file__).with_name(".env")) -> None:
+def load_dotenv(path: Path = Path(__file__).resolve().parent.parent / ".env") -> None:
     """Minimal .env reader so no extra package is needed. Existing env vars win."""
     if not path.exists():
         return

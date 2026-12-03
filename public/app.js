@@ -30,11 +30,10 @@
     '華南的紀錄中，現在沒有任何專員在和您聯絡。': 'Hua Nan’s records show no officer contacting you right now.',
     '如果有人在電話中自稱華南，那不是華南。請直接掛斷。': 'If someone on the phone says they are Hua Nan, they are not. Hang up.',
     '真的華南打來時，App 會先跳出通知和確認碼。': 'When Hua Nan really calls, the app shows a notification and a code first.', '通話中（模擬）': 'On a call (simulated)',
-    '華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。': 'When Hua Nan calls you, this app always notifies you first. No notification? Hang up and call back.',
+    '華南打給您，App 一定先通知。沒通知，就掛斷回撥。': 'When Hua Nan calls you, this app always notifies you first. No notification? Hang up and call back.',
     '● 無法確認這通電話': '● We can\u2019t verify this call',
     '華南無法確認其他機關或其他銀行的案件。': 'Hua Nan can\u2019t verify cases of other agencies or banks.',
     '但不管是誰，都不會在電話中要您轉帳或唸驗證碼。': 'But whoever it is, nobody will ask you to transfer money or read out a code on the phone.',
-    '掛斷，用 App 回撥華南': 'Hang up and call Hua Nan from the app',
     '撥打華南客服（模擬）': 'Calling Hua Nan customer service (simulated)', '打 165': 'Call 165',
     '撥打 165（模擬）': 'Calling 165 (simulated)', '回首頁': 'Back to home', '重新選擇': 'Choose again',
     '請先貼上或輸入對方說的話。': 'Paste or type what the caller said first.',
@@ -50,16 +49,16 @@
     '通話中・華南目前沒有專員在和您通話': 'On a call · No Hua Nan officer is on it', '查看': 'View',
     '掛斷，打給華南確認': 'Hang up and call Hua Nan', '打 165 反詐騙': 'Call 165 anti-fraud line',
     '✖ 華南系統中，目前沒有專員在和您通話。': '✖ No Hua Nan officer is on a call with you right now.',
-    '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。': 'Whether he says he is the bank, the police or a prosecutor, none of them will ask you to use an ATM or an app, or ask for your SMS code.',
-    '有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。': 'If someone told you \u201cthe app turning red is normal\u201d, that is a scam.',
-    '這不是您的錯，騙子很專業。': 'This is not your fault. Scammers are professionals.',
+    '不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊驗證碼。': 'Whether he says he is the bank, the police or a prosecutor, none of them will ask you to use an ATM or an app, or ask for your SMS code.',
+    '如果有人事先告訴您「App 變紅色是正常的」，那就是詐騙。': 'If someone told you \u201cthe app turning red is normal\u201d, that is a scam.',
+    '這不是您的錯，詐騙集團很專業。': 'This is not your fault. Scammers are professionals.',
     '他說了什麼？': 'What did he say?', '他說他是：': 'He says he is: ', '他要我：': 'He wants me to: ',
     '模擬推播': 'Simulated push', '✔ 華南銀行正在和您通話': '✔ Hua Nan Bank is on the line with you',
-    '專員：': 'Officer: ', '（': ' (', '・': ' · ', '）': ')', '來電事由：': 'Reason for the call: ',
+    '來電人員：': 'Caller: ', '（': ' (', '・': ' · ', '）': ')', '來電事由：': 'Reason for the call: ',
     '確認碼': 'Confirmation code',
-    '請「他唸給您聽」。您不用唸任何號碼給任何人。': 'He reads the code to you. You never read any number to anyone.',
+    '確認碼要由對方唸給您聽。您不用唸任何號碼給任何人。': 'He reads the code to you. You never read any number to anyone.',
     '他唸不出來？直接掛斷。': 'He can\u2019t say it? Hang up.',
-    '掛斷，改打華南客服': 'Hang up and call Hua Nan customer service',
+    '有疑問？掛斷，打給華南確認': 'Not sure? Hang up and call Hua Nan',
     '模擬簡訊': 'Simulated SMS', '簡訊': 'SMS', '關閉': 'Close', '這項操作': 'this action',
     '這筆「': 'This \u201c', '」已暫停 30 分鐘。': '\u201d is on hold for 30 minutes.',
     '因為您正在通話中，而華南沒有人在跟您通話。': 'Because you are on a call, and nobody from Hua Nan is calling you.',
@@ -182,7 +181,7 @@
         ]),
         el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('華南有打給我嗎？'), onclick: askDidCall }),
         // the simulated "in a call" switch now lives on the staff console (not on the customer's screen)
-        el('div', { class: 'footer-rule', style: 'margin-top:16px', text: t('華南打給您，App 一定先跳通知。沒跳，就掛斷回撥。') })
+        el('div', { class: 'footer-rule', style: 'margin-top:16px', text: t('華南打給您，App 一定先通知。沒通知，就掛斷回撥。') })
       ])
     ]);
   }
@@ -195,9 +194,9 @@
       server.screen === 'RED' && cardAllUnverifiable() ? truthCard() : null,
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，用 App 回撥華南'),
+      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，打給華南確認'),
         onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
-      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165'),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165 反詐騙'),
         onclick: function () { simDial(t('撥打 165（模擬）')); } }),
       server.screen === 'NONE'
         ? el('button', { class: 'btn btn-outline-white', type: 'button', text: t('回首頁'), onclick: goHome })
@@ -218,9 +217,9 @@
       el('p', { text: t('真的華南打來時，App 會先跳出通知和確認碼。') }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，用 App 回撥華南'),
+      el('button', { class: 'btn btn-white', type: 'button', text: t('掛斷，打給華南確認'),
         onclick: function () { simDial(t('撥打華南客服（模擬）')); } }),
-      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165'),
+      el('button', { class: 'btn btn-outline-white', type: 'button', text: t('打 165 反詐騙'),
         onclick: function () { simDial(t('撥打 165（模擬）')); } }),
       el('button', { class: 'btn btn-outline-white', type: 'button', text: t('回首頁'), onclick: goHome })
     ]);
@@ -375,9 +374,9 @@
     var showCard = cardLoading || !!card;
     return el('div', { class: 'full bg-red' }, [
       el('h1', { text: t('✖ 華南系統中，目前沒有專員在和您通話。') }),
-      el('p', { text: t('不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊號碼。') }),
-      el('p', { text: t('有人先告訴您「App 會顯示紅色是正常的」＝ 詐騙。') }),
-      el('p', { text: t('這不是您的錯，騙子很專業。') }),
+      el('p', { text: t('不管對方說他是銀行、警察還是檢察官，都不會叫您操作 ATM、App，或跟您要簡訊驗證碼。') }),
+      el('p', { text: t('如果有人事先告訴您「App 變紅色是正常的」，那就是詐騙。') }),
+      el('p', { text: t('這不是您的錯，詐騙集團很專業。') }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
       showCard ? null : callButtons(),
       el('p', { class: 'ask', text: t('他說了什麼？') }),
@@ -465,15 +464,15 @@
     }
     return el('div', { class: 'full bg-green', id: 'green-screen' }, [
       el('h1', { text: t('✔ 華南銀行正在和您通話') }),
-      el('p', { text: t('專員：') + (en(st, 'display') || '') + t('（') + (st.badge || '') + t('・') + (en(st, 'dept') || '') + t('）') }),
+      el('p', { text: t('來電人員：') + (en(st, 'display') || '') + t('（') + (st.badge || '') + t('・') + (en(st, 'dept') || '') + t('）') }),
       el('p', { text: t('來電事由：') + (en(s, 'purpose') || '') }),
       el('div', { class: 'code-label', text: t('確認碼') }),
       el('div', { class: 'big-code', id: 'green-code', text: String(s.code == null ? '' : s.code) }),
-      el('p', { text: t('請「他唸給您聽」。您不用唸任何號碼給任何人。') }),
+      el('p', { text: t('確認碼要由對方唸給您聽。您不用唸任何號碼給任何人。') }),
       el('p', { text: t('他唸不出來？直接掛斷。') }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-white', id: 'btn-green-hangup', type: 'button', text: t('掛斷，改打華南客服'),
+      el('button', { class: 'btn btn-outline-white', id: 'btn-green-hangup', type: 'button', text: t('有疑問？掛斷，打給華南確認'),
         onclick: function () { simDial(t('撥打華南客服（模擬）')); } })
     ]);
   }
@@ -518,7 +517,7 @@
       el('div', { class: 'sms-text', text: sms.sms_text }),
       sms.app_text ? el('div', { class: 'sms-app', text: en(sms, 'app_text') }) : null,
       server.hold ? el('div', { class: 'sms-hold', text: t('這筆交易已暫停 30 分鐘，您不用做任何事。') }) : null,
-      el('button', { class: 'btn btn-light', type: 'button', text: t('關閉'),
+      el('button', { class: 'sms-close', type: 'button', text: t('關閉'),
         onclick: function () { smsShown = false; lastKey = ''; render(); } })
     ]);
   }

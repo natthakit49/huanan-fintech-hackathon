@@ -1029,5 +1029,51 @@
         "quote": "can I have my account detail"
       }
     ]
+  },
+  "032ba7ec9e2d624b8fc444918fe06350cf24636d8232f8d60f8dc817c57af53f": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你的帳戶涉及洗錢",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "今天下午三點前要把存款全部轉到監管帳戶"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "這件事不要告訴家人"
+      }
+    ]
+  },
+  "772b20cd6ed6a3b2078d6bb21c53e69f2451eca985d9e7695fbd73236175a713": {
+    "claims": [],
+    "requests": []
+  },
+  "be8f9a062314491ce101f5f2fb8a1ba708c8ca734c7dcf0d380fd0060ae7b8ee": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "My son called me for his hospital fee",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "7bb47b4277abb9d2bb0d954204d30e5467d98425ee994054974242ccfd16a191": {
+    "claims": [],
+    "requests": []
+  },
+  "a0ed9c4ec07a3a3767fc0297b2743a1b2a3cd305e920b192c635afffcf6afc2e": {
+    "claims": [],
+    "requests": []
   }
 }

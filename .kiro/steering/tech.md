@@ -1,4 +1,4 @@
----
+﻿---
 inclusion: always
 ---
 # Tech
@@ -25,9 +25,9 @@ demo/ scripts.md
 - Package: `@aws-sdk/client-bedrock-runtime`, `ConverseCommand`. Region **us-west-2** (us-east-1 also allowed; nothing else).
 - Model IDs available in this account (cross-region inference profiles):
   - `us.anthropic.claude-haiku-5-5` — fast, use for X30 extraction; verified responding 2026-12-03
-  - `us.anthropic.claude-sonnet-5-5` — verified responding via `test_bedrock.py`
+  - `us.anthropic.claude-sonnet-5-5` — verified responding via `dev/test_bedrock.py`
 - **Do NOT send `temperature`** — newer Claude models return `ValidationException: temperature is deprecated`. Use only `maxTokens` (≈600 for X30).
-- Credentials: read from env / `.env` (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `AWS_DEFAULT_REGION`, `BEDROCK_MODEL_ID`). They are temporary and expire every few hours → on `ExpiredToken`, a human pastes new ones from Workshop Studio and runs `powershell -ExecutionPolicy Bypass -File .\save_aws_env.ps1`.
+- Credentials: read from env / `.env` (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `AWS_DEFAULT_REGION`, `BEDROCK_MODEL_ID`). They are temporary and expire every few hours → on `ExpiredToken`, a human pastes new ones from Workshop Studio and runs `powershell -ExecutionPolicy Bypass -File .\dev\save_aws_env.ps1`.
 - `bedrock.js`: timeout 6 s, validate JSON against the enum schema in code, retry once, then fall back to `fallback.js`.
 - `DEMO_MODE=live|cache|offline`. Cache key = sha256 of normalized text (strip spaces, full/half-width).
 
@@ -46,4 +46,4 @@ action_code (closed set): CARD_BIND_WALLET | NEW_DEVICE_LOGIN | ADD_PAYEE | TRAN
 IDENTITY_BANK→active_calls · INSTALLMENT_ERROR→installments · LOAN_APPLIED→loan_applications · CARD_BOUND→card_bindings · ACCOUNT_FROZEN→account_status (only say 華南帳戶目前可正常使用; never mention court orders) · government/other-bank/LEGAL_CASE→UNVERIFIABLE · every non-`other` request→RED_FLAG + text from invariants.json.
 
 ## Local tools
-Windows + PowerShell 5.1 (`&&` not available; use `;`). Git at `C:\Program Files\Git\cmd\git.exe`. Python 3.14 + boto3 available for quick checks (`python test_bedrock.py --list`).
+Windows + PowerShell 5.1 (`&&` not available; use `;`). Git at `C:\Program Files\Git\cmd\git.exe`. Python 3.14 + boto3 available for quick checks (`python dev/test_bedrock.py --list`).

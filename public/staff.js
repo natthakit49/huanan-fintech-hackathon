@@ -9,9 +9,9 @@
   try { lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "zh"; } catch (e) {}
   var EN = {
     "模擬資料": "Simulated data", "華南客服 Console（模擬）": "Hua Nan call center console (simulated)",
-    "客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡": "Customer: Mrs. Chen (C001) · Officer: S017 · Reason: replacing an expiring credit card",
+    "客戶：陳阿嬤（C001）　專員：林專員（#A12）　事由：信用卡到期換卡": "Customer: Mrs. Chen (C001) · Officer: Lin (#A12) · Reason: replacing an expiring credit card",
     "撥出": "Call out", "掛斷": "Hang up", "通話中（模擬）": "On the call (simulated)",
-    "請對客戶唸出此通話驗證碼（模擬）": "Read this code to the customer (simulated)",
+    "請對客戶唸出此通話確認碼（模擬）": "Read this code to the customer (simulated)",
     "詐騙簡訊情境（模擬）": "Scam SMS scenarios (simulated)",
     "觸發簡訊：轉帳 NT$29,985": "Send SMS: transfer NT$29,985", "觸發簡訊：綁定 Apple Pay": "Send SMS: link Apple Pay",
     "重設 Demo": "Reset demo", "狀態讀取失敗": "Could not read status", "已重設（模擬）": "Reset (simulated)",
@@ -21,8 +21,8 @@
     " 字 / ": " chars / ", " 則簡訊": " SMS segment(s)", "（已暫停：通話中且無華南來電）": " (on hold: on a call and no Hua Nan call)"
   };
   function t(zh) { return lang === "en" && EN[zh] != null ? EN[zh] : zh; }
-  var STATIC = { "t-sim": "模擬資料", "t-title": "華南客服 Console（模擬）", "t-call": "客戶：陳阿嬤（C001）　專員：S017　事由：信用卡到期換卡",
-    "btn-call": "撥出", "btn-end": "掛斷", "code-label": "請對客戶唸出此通話驗證碼（模擬）", "t-sms": "詐騙簡訊情境（模擬）",
+  var STATIC = { "t-sim": "模擬資料", "t-title": "華南客服 Console（模擬）", "t-call": "客戶：陳阿嬤（C001）　專員：林專員（#A12）　事由：信用卡到期換卡",
+    "btn-call": "撥出", "btn-end": "掛斷", "code-label": "請對客戶唸出此通話確認碼（模擬）", "t-sms": "詐騙簡訊情境（模擬）",
     "t-incall": "客戶手機：通話中（模擬）",
     "btn-sms-transfer": "觸發簡訊：轉帳 NT$29,985", "btn-sms-wallet": "觸發簡訊：綁定 Apple Pay", "btn-reset": "重設 Demo" };
   function applyLang() {

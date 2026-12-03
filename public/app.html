@@ -80,13 +80,13 @@
   .truth-card .truth-table th, .truth-card .truth-table td { padding: 12px 8px; }
   .truth-card .truth-table th:nth-child(1) { width: 32%; }
   .truth-card .truth-table th:nth-child(3) { width: 29%; }
-  .truth-card .stamp { padding: 2px 4px; }
+  .truth-card .stamp { padding: 2px 4px; white-space: nowrap; }
   .truth-card .badge-row { margin: 4px 12px 0; text-align: right; }
   .truth-summary { margin: 8px 8px 4px; padding: 12px; border-radius: 12px; font-size: 18px; font-weight: 600; line-height: 1.4; }
   .truth-summary.bad { background: #fdecea; color: var(--red); }
   .truth-summary.ok { background: #e8f3ea; color: var(--green); }
   .sms-banner .sms-hold { margin-top: 12px; padding: 12px; border-radius: 12px; background: #fdecea; color: var(--red); font-size: 18px; font-weight: 600; }
-  .truth-card .badge { font-size: 14px; }
+  .truth-card .badge { font-size: 16px; color: var(--text-2); }
   .truth-card.loading { display: flex; align-items: center; gap: 12px; font-size: 20px; padding: 16px 20px; }
   .spinner { width: 24px; height: 24px; flex: none; border: 3px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -129,14 +129,16 @@
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   /* hold-to-continue on the red screen: small, quiet, at the very bottom */
   .btn-hold { position: relative; overflow: hidden; display: block; width: 100%; margin: 8px 0 4px; padding: 12px 14px;
-    background: transparent; color: rgba(255,255,255,.85); border: 1px dashed rgba(255,255,255,.55); border-radius: 12px;
-    font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 12px;
+    font: inherit; font-size: 18px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
   .btn-hold-fill { position: absolute; inset: 0; width: 0; background: rgba(255,255,255,.22); transition: width 0s; }
   .btn-hold.holding .btn-hold-fill { width: 100%; transition: width 3s linear; }
   .btn-hold-text { position: relative; }
   .call-strip { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%;
-    padding: 46px 16px 12px; /* top room for the EN toggle and 模擬資料 tag that sit over the corner */ background: #c62828; color: #fff; border: 0; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+    padding: 46px 16px 12px; /* top room for the EN toggle and 模擬資料 tag that sit over the corner */ background: #c62828; color: #fff; border: 0; font: inherit; font-size: 17px; text-align: left; cursor: pointer; min-height: 44px; }
   .call-strip-more { font-weight: 700; text-decoration: underline; white-space: nowrap; }
+  .sms-close { display: block; width: 100%; margin-top: 8px; padding: 12px; background: none; border: 0; color: var(--text-2); font: inherit; font-size: 18px; text-decoration: underline; cursor: pointer; }
+  .footer-rule { text-wrap: balance; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
