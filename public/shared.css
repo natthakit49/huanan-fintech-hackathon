@@ -1,20 +1,22 @@
 /* Shared styles — 華南說真話 demo. System CJK fonts only, no downloads, no CDN.
    Polish pass follows unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   Look follows the bank's own 華南銀行+ app (indigo #504f99, near-white cool page, white cards) so judges feel at home.
    Direction: calm, plain-spoken, certain · world: bank counter and passbook ·
    moments: 真話卡 verdicts and the spoken code · signature: verdicts printed like a bank seal. */
 
 :root {
   /* neutral ramp (graphite, light) */
-  --page: #f4f4f5;
+  --page: #f7f7fc;
   --card: #ffffff;
-  --raised: #f4f4f5;
-  --text: #171717;
+  --raised: #efeff8;
+  --text: #1c1c28;
   --text-2: #525252;
   --muted: #737373;
-  --line: rgba(23, 23, 23, 0.08);
-  --line-strong: rgba(23, 23, 23, 0.16);
-  /* one accent: passbook navy */
-  --accent: #1f4e79;
+  --line: rgba(28, 28, 60, 0.08);
+  --line-strong: rgba(28, 28, 60, 0.16);
+  /* one accent: Hua Nan indigo, measured from the 華南銀行+ app */
+  --accent: #504f99;
+  --accent-soft: #e9e8f6;
   /* semantic verdict colours — carry meaning only */
   --red: #c62828;
   --green: #2e7d32;

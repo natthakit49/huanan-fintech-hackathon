@@ -54,7 +54,9 @@
     '這筆「': 'This \u201c', '」已暫停 30 分鐘。': '\u201d is on hold for 30 minutes.',
     '因為您正在通話中，而華南沒有人在跟您通話。': 'Because you are on a call, and nobody from Hua Nan is calling you.',
     '如果是您本人要操作，請掛斷後打給華南解除。': 'If this really is you, hang up and call Hua Nan to release it.',
-    '模擬資料': 'Simulated data'
+    '模擬資料': 'Simulated data',
+    '早安': 'Good morning', '午安': 'Good afternoon', '晚安': 'Good evening', '，陳阿嬤': ', Mrs. Chen',
+    '存款總額': 'Total deposits', '臺幣活期': 'NTD savings', '查看詳情': 'Details'
   };
   function t(zh) { return lang === 'en' && EN[zh] != null ? EN[zh] : zh; }
   function en(obj, key) { return lang === 'en' && obj && obj[key + '_en'] ? obj[key + '_en'] : (obj ? obj[key] : ''); }
@@ -115,21 +117,35 @@
         .then(function () { toggleBusy = false; return poll(); });
     });
 
+    var hr = new Date().getHours();
+    var hello = hr < 12 ? t('早安') : hr < 18 ? t('午安') : t('晚安');
+    function icon(path) { var sp = el('span', { class: 'qa-icon', 'aria-hidden': 'true' }); sp.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; return sp; }
+    var QA = [
+      ['轉帳', '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
+      ['帳戶明細', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
+      ['信用卡', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>'],
+      ['繳費', '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>']
+    ];
+    var bell = el('span', { class: 'bell', 'aria-hidden': 'true' }); bell.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+
     return el('div', { class: 'home' }, [
-      el('div', { class: 'topbar' }, [
-        t('華南行動銀行'),
-        el('small', { text: t('帳戶總覽') })
+      el('div', { class: 'hello-row' }, [
+        el('div', { class: 'hello', text: hello + t('，陳阿嬤') }),
+        bell
       ]),
       el('div', { class: 'content' }, [
-        el('div', { class: 'card' }, [
-          el('div', { class: 'label', text: t('活期存款餘額') }),
-          el('div', { class: 'amount', text: 'NT$ 128,560' })
-        ]),
-        el('div', { class: 'grid' }, [
-          el('div', { class: 'tile', text: t('轉帳') }),
-          el('div', { class: 'tile', text: t('帳戶明細') }),
-          el('div', { class: 'tile', text: t('信用卡') }),
-          el('div', { class: 'tile', text: t('繳費') })
+        el('div', { class: 'card qa-card' }, QA.map(function (q) {
+          return el('div', { class: 'qa' }, [icon(q[1]), el('span', { text: t(q[0]) })]);
+        })),
+        el('div', { class: 'card balance-card' }, [
+          el('div', { class: 'bal-row' }, [
+            el('span', { class: 'label', text: t('存款總額') }),
+            el('span', { class: 'amount', text: '$128,560' })
+          ]),
+          el('div', { class: 'bal-sub' }, [
+            el('span', { text: t('臺幣活期') }),
+            el('span', { class: 'link-more', text: t('查看詳情') })
+          ])
         ]),
         el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('華南有打給我嗎？'), onclick: askDidCall }),
         el('label', { class: 'sim-toggle', style: 'margin-top:16px' }, [
