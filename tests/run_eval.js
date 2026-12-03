@@ -16,6 +16,7 @@ const bedrock = require('../lib/bedrock');
 const cache = require('../lib/cache');
 const { judge } = require('../lib/lookup');
 const { reset, db } = require('../lib/db');
+const { guardAI } = require('../server'); // server.js does not listen when required
 
 const mode = process.argv[2] || 'ai';
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'x30_cases.json'), 'utf8'));
@@ -35,10 +36,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const t = Date.now();
       try {
         const r = await bedrock.extract(red.text);
-        ex = r.result; source = 'ai'; aiCalls++;
+        ex = guardAI(r.result, red.text); source = 'ai'; aiCalls++; // same pipeline as the app
         if (r.attempts === 1) schemaFirstTry++;
         lat.push(r.ms);
-        cache.set('x30', red.text, ex);
+        cache.set('x30', red.text, r.result);
       } catch (e) {
         ex = fallback.extract(red.text); source = `rules(ai error: ${e.message.slice(0, 60)})`;
       }

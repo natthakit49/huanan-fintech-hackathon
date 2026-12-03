@@ -2,6 +2,13 @@
 # so scripts and Claude can call Bedrock without the keys being pasted again.
 # Usage: paste the "Windows (PowerShell)" block from Workshop Studio, then run:  .\save_aws_env.ps1
 $envFile = Join-Path $PSScriptRoot '.env'
+# Easiest path: just click the copy icon in Workshop Studio, then run this script. It reads the block from the clipboard.
+$clip = (Get-Clipboard -Raw) -as [string]
+if ($clip -and $clip -match 'AWS_SESSION_TOKEN') {
+    foreach ($m in [regex]::Matches($clip, '\$Env:(AWS_[A-Z_]+)\s*=\s*"([^"]+)"', 'IgnoreCase')) {
+        Set-Item -Path ("Env:" + $m.Groups[1].Value.ToUpper()) -Value $m.Groups[2].Value
+    }
+}
 if (-not $Env:AWS_ACCESS_KEY_ID -or -not $Env:AWS_SECRET_ACCESS_KEY -or -not $Env:AWS_SESSION_TOKEN) {
     Write-Host 'No AWS credentials in this window. Paste the Workshop Studio PowerShell block first.' -ForegroundColor Red
     exit 1

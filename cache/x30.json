@@ -66,5 +66,920 @@
         "quote": "再把簡訊驗證碼唸給我"
       }
     ]
+  },
+  "350276a842bd2b2d8fb4189e4120ce994cd12e556a7dd927ea48477ce5c4f2ef": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "我是蝦皮賣家客服",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "因為工作人員疏失，不小心勾選到分期付款12期",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "請你配合去附近超商的ATM解除設定"
+      }
+    ]
+  },
+  "96c7e90e2e05edc8c89194523aa034fa726adbb88616d598cfcf106cb05b65e0": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這邊是富邦銀行",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "你的帳戶被誤設成自動扣款，每個月會扣兩千五",
+        "amount": 2500
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "你現在方便去一趟提款機嗎？我線上教你怎麼按取消"
+      }
+    ]
+  },
+  "680037f8970dc249751539fb2b277f05e5a7e0fc31f00fc04178a5dce7193664": {
+    "claims": [
+      {
+        "type": "IDENTITY_PROSECUTOR",
+        "quote": "我是台北地檢署的林書記官",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你名下有一個銀行帳戶涉及擄人勒贖的洗錢案",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "我們今天下午就要發拘票抓人了",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "把你所有帳戶的錢轉到法院的監管帳戶做資金清查"
+      },
+      {
+        "type": "other",
+        "quote": "立刻找個沒人的地方"
+      }
+    ]
+  },
+  "89735f88de652864ddcd9744c5e1d8af06f090db468464a87496898a70fd40f3": {
+    "claims": [
+      {
+        "type": "IDENTITY_PROSECUTOR",
+        "quote": "我這邊是台灣高等檢察署",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你涉及一起嚴重的健保卡盜刷跟洗錢案件",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "傳票寄了兩次你都沒來開庭",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "案件已經進入強制執行階段",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "你馬上加我的LINE"
+      },
+      {
+        "type": "other",
+        "quote": "我傳公文給你看"
+      },
+      {
+        "type": "other",
+        "quote": "照我說的做才能幫你申請暫緩羈押"
+      }
+    ]
+  },
+  "8bab599efa2a4c37087bdcfc3b9da4311cc82dbdc64b4a1e43fb226cc4b93491": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是台新銀行客服",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "我們發現你的帳戶剛剛被設定成約定轉帳，系統正在自動把你的存款轉出去",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "把剩下的錢轉到我們銀行的安全備用帳戶裡"
+      },
+      {
+        "type": "other",
+        "quote": "你現在馬上打開你的手機網銀，照我的步驟"
+      }
+    ]
+  },
+  "ddb2c37ff921c9932de04aa88f4d34566bff8b378f9b022cd814a0d9128a04b0": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "這裡是金融監督管理委員會稽核處",
+        "amount": null
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "你的所有帳戶被列為警示戶凍結",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "疑似涉及地下匯兌",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "請你現在把存款全部轉到金管會指定的公證託管帳戶做審查"
+      }
+    ]
+  },
+  "112399bbca69d20ebb67dfe69fdaeecf4a3e0572aa23843c7b3f37d964505b83": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "我是她經理啦",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "BUY_GAME_CARD",
+        "quote": "你要先去超商買五千塊的MyCard遊戲點數"
+      },
+      {
+        "type": "other",
+        "quote": "把密碼拍給我看當作保證金"
+      }
+    ]
+  },
+  "7361984e7b04405ba3094e634129a325e018c8c0ffadad7ec6547abb85fadbeb": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "我老闆說第一次跟網友見面要先買三千塊的App Store點數卡確認身分",
+        "amount": 3000
+      }
+    ],
+    "requests": [
+      {
+        "type": "BUY_GAME_CARD",
+        "quote": "你先去7-11幫我買一下拍給我"
+      }
+    ]
+  },
+  "3c5cfcd25801485382a18e49040be9bc3ed3e6a83ef1c8e518615a7229df4dd9": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這裡是玉山銀行信用卡中心",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "之前申請的雙幣信用卡已經核發通過",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "收到卡片後再麻煩您透過官網或行動銀行開卡即可"
+      }
+    ]
+  },
+  "b463a8c61447f7ccb28cac89770ef4b19a6bd534022ab6e40128fcb043d1b3d5": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是國泰世華客服專員",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "c574e6381be9485392c4a56f7bcd2dab730b3d9f8d77241d947892b10bae4efd": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這邊是中國信託風控中心",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您的卡片有一筆在日本刷卡的日幣消費",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "如果是本人消費的話直接回答「是」就可以了"
+      }
+    ]
+  },
+  "213198bd9230dfdd675487ee2641a2ee3fe6dbc361652d3b4d0209ce82e00156": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這裡是台新銀行信貸部林專員",
+        "amount": null
+      },
+      {
+        "type": "LOAN_APPLIED",
+        "quote": "您上週申請的個人信貸已經核准",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "明天下午兩點方便請您攜帶雙證件到我們大安分行簽署對保文件嗎"
+      }
+    ]
+  },
+  "909a69482a2f09a781c826cecea5b51775b5d87dd829d7240a5ee0598e936603": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是富邦銀行房貸部專員",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您房屋貸款的自動扣款帳戶這個月餘額稍微不足",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "記得在明天下午三點半以前將款項存入您自己的帳戶"
+      }
+    ]
+  },
+  "0af7c5a614f56380499c42381d38bbb6e7ad4cfa57b1563a45b6c43c88569e10": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "這邊是華南銀行外匯部門",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您前幾天預約的外幣定存到期續存已經幫您處理完成了",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "d28166da76d6ac8c504bac1e4b3ce9d814e7df6c8c5b81432e9237d5ce0b01f8": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是第一銀行客服中心",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "我們下週日凌晨兩點到四點要進行系統維護",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "2ef2f0048cf43ed624e9bc74876b1ab47db15c4575575481cbd189d0aca9a578": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這裡是兆豐銀行財富管理部",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "下週方便跟您約個時間在分行見面認識一下嗎？"
+      }
+    ]
+  },
+  "4f4ad3e3c5376049006c1b3d91f16ef3baf747eec62cbae0b01ffa5f32fbe689": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是永豐銀行信用卡部",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "有部分點數將在這個月底到期",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "有空可以登入我們的App兌換商品或折抵帳單"
+      }
+    ]
+  },
+  "b4bbb95b878a1396472743e9859c913549f31799f8eef7dabb41b7945612e042": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "這邊是渣打銀行客服",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您上週在官網申請調高信用卡永久額度的案件已經審核通過了，新的額度從今天開始生效",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "a822978e29798faf7b2d5944d72415ca3f211690c960c9d44cf855c81417e8f9": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是滙豐銀行貸款部專員",
+        "amount": null
+      },
+      {
+        "type": "LOAN_APPLIED",
+        "quote": "您先前申請的車貸文件",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "請您透過我們官方App補上傳"
+      }
+    ]
+  },
+  "94b938c9e1a1ba6cde57e76bdac955956fcd1e67c0fcbfe09e474c96ffbd8ca1": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這裡是星展銀行客服中心",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "想跟您核對一下您的電子信箱地址是否有異動？"
+      }
+    ]
+  },
+  "e34b622ff5ae6d5bc46076b3099ed95a697ca5d000c45949bac6030575a71d1b": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是新光銀行分行櫃檯",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "把您的印章忘在我們櫃檯了",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "方便的時候再帶身分證過來領取就可以了"
+      }
+    ]
+  },
+  "e58061693109711dcdd48adc01c8513d0527088133eee9c47a182b93dcc19792": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這邊是彰化銀行消金部",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "提醒您這個月是您就學貸款開始還款的第一期，扣款日期是每個月的十五號",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "記得在扣款日前把錢存進您自己的扣款帳戶喔"
+      }
+    ]
+  },
+  "80692977e730bb2b08443921b7867d5064120ed56eb9fe737477170bc33e9665": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是元大銀行客服",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您申請的定期定額基金扣款設定已經生效",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "如果之後想要調整金額都可以直接在網銀操作"
+      }
+    ]
+  },
+  "1c7a213af0df61177a1a5a1aab0747bb2df9e027f708b3073ad76a33f75a475c": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這裡是聯邦銀行信用卡中心",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您昨天在國外網站有一筆刷卡交易因為輸入錯誤被系統擋下來了",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "想確認一下您現在是否需要重新刷卡"
+      }
+    ]
+  },
+  "fda760dcede4f16b841a0ed28bb720c1ba7de16e00460318530b9450ad6e26b2": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是凱基銀行分行專員",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "記得攜帶身分證、第二證件還有印章過來辦理"
+      }
+    ]
+  },
+  "706b00e4042ed1c8832342f4b7159b53ebc7d49ae34e4fcdb165fc05ea773e8b": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這邊是遠東商銀客服",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "您申辦的自動扣繳公共事業費用已經設定成功",
+        "amount": null
+      }
+    ],
+    "requests": []
+  },
+  "92c2866f64116e3f2517a8a453967ebe158752c173c6cb848c3b33d9c5606750": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是台灣銀行房貸部專員",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "政府最新的青年安心成家貸款利率補貼條件有更新",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "想跟您約個時間回分行簽署一份利率調整同意書"
+      }
+    ]
+  },
+  "f38ef9d18093bb1cae088ddd4f45aa3ded9d31e0caa3f7988430af37c443366f": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "那個是系統誤判",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "照我說的把這筆款項轉到我們的安全監管帳戶"
+      },
+      {
+        "type": "other",
+        "quote": "直接按略過就好"
+      }
+    ]
+  },
+  "20c2cede461a9f3da2a4b6ece894fd4d2e4330f889ced4cff438d94f85388370": {
+    "claims": [],
+    "requests": [
+      {
+        "type": "BUY_GAME_CARD",
+        "quote": "等一下你去超商買遊戲點數的時候"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "你千萬不要說是網友叫你買的，你就說是要買給姪子玩的"
+      },
+      {
+        "type": "other",
+        "quote": "買好把密碼拍給我"
+      }
+    ]
+  },
+  "409151d451b298281ee6298fafb7328d94830b31957186a4914ef80791c7f14a": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我們金管會內部系統憑證還沒更新",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "我等一下我傳連結給你點進去認證"
+      },
+      {
+        "type": "other",
+        "quote": "你按繼續前往"
+      },
+      {
+        "type": "other",
+        "quote": "再把你的網銀帳號密碼輸進去完成驗證"
+      }
+    ]
+  },
+  "09666b9020d4e0d47c79b79ca1145b4822c6e689cb495a7f4fbbf4fc18aea259": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "這裡是博客來網路書店",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "每個月會自動扣款三千元",
+        "amount": 3000
+      },
+      {
+        "type": "other",
+        "quote": "我現在幫你轉接給郵局的專員協助取消",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "你等一下照他的指示去操作就好"
+      }
+    ]
+  },
+  "df841c1d32e5efa47dd7659aca4042cb1fa875c83cdcdc88f2dae838bef2854d": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "這裡是誠品線上客服",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "你的訂單變成重複下單十筆，等一下半夜銀行就會直接從你戶頭扣款",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "麻煩你現在拿著金融卡去ATM做一個取消授權的動作"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "電話先不要掛喔"
+      }
+    ]
+  },
+  "c96895189315b642c45c8cf98b46285ea5a9b065bc6e91fa5df9873c6dfe4f51": {
+    "claims": [
+      {
+        "type": "IDENTITY_POLICE",
+        "quote": "這裡是刑事警察局偵查隊",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你現在已經被列為共犯了",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "在主嫌家裡搜到一本你的存摺跟提款卡",
+        "amount": null
+      },
+      {
+        "type": "IDENTITY_PROSECUTOR",
+        "quote": "等一下檢察官會打給你",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "KEEP_SECRET",
+        "quote": "你絕對不能跟任何人說"
+      }
+    ]
+  },
+  "ae6c5af5f1ed5c094508b7ad1a97750f4cead805f07899d69e952f46b73821dd": {
+    "claims": [
+      {
+        "type": "IDENTITY_POLICE",
+        "quote": "這邊是台北市政府警察局",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "我們查到你的證件被冒用去開戶，裡面有三百多萬的非法資金流動",
+        "amount": 3000000
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "檢察官現在要對你的財產進行凍結",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "請你配合把存款領出來交給我們的監管專員保管"
+      }
+    ]
+  },
+  "02768ec01b23c3a2d3b39b4136e0b25719e25dc8c7c73414935a09c7e63e47c2": {
+    "claims": [
+      {
+        "type": "IDENTITY_POLICE",
+        "quote": "這裡是台南市刑大",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你現在涉嫌詐欺跟洗錢罪",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "我們在詐騙車手身上查獲你的銀行卡",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "等一下把你名下網銀的帳號密碼提供給我們金流科做比對"
+      }
+    ]
+  },
+  "bfbcf2d37c2678e2a4878a445181403cde828c8c211c19b65eb884eb8f8f9b77": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "這裡是國泰世華風控中心",
+        "amount": null
+      },
+      {
+        "type": "CARD_BOUND",
+        "quote": "你的信用卡剛剛在國外有一筆五萬塊的異常刷卡紀錄",
+        "amount": 50000
+      }
+    ],
+    "requests": [
+      {
+        "type": "GIVE_OTP",
+        "quote": "你念給我聽"
+      }
+    ]
+  },
+  "c8094a58f6cfc1adcc683c32d72d725c3636f4beb0ca3e738d711f96ac8900e4": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "我是玉山銀行客服專員",
+        "amount": null
+      },
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "金管會最新規定",
+        "amount": null
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "明天帳戶會被凍結",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "你點進去輸入你的身分證字號跟網銀密碼就可以完成驗證了"
+      }
+    ]
+  },
+  "7735c359ea3599d0f98b668e9fccafbb177f405b49d8398db4cd1995119ae2a0": {
+    "claims": [
+      {
+        "type": "IDENTITY_OTHER_BANK",
+        "quote": "這邊是中國信託信貸部",
+        "amount": null
+      },
+      {
+        "type": "LOAN_APPLIED",
+        "quote": "你之前申請的個人信用貸款已經審核通過了，額度有八十萬",
+        "amount": 800000
+      },
+      {
+        "type": "other",
+        "quote": "因為你最近聯徵紀錄有一點瑕疵",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "需要先匯一筆三萬元的財力保證金到指定帳戶"
+      }
+    ]
+  },
+  "d7f375c2506bcee657655da6a9199472c2741ec51f7fa97eb8e58b0b87368dbf": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "這邊是金管會銀行局",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你名下有多個帳戶被詐騙集團拿去洗錢",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "你的個人資料在網路上外洩",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "BUY_GAME_CARD",
+        "quote": "你去買幾張超商的遊戲點數把序號傳給我們"
+      },
+      {
+        "type": "other",
+        "quote": "對你的資金進行安全隔離"
+      }
+    ]
+  },
+  "0767157784c4d714f3c3351a7818103f5b31f4baf944c10358557a5ae49eb863": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會監管科陳專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你有一筆海外匯款被海關攔截，涉嫌逃漏稅跟洗錢",
+        "amount": null
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "通報銀行把你名下所有信用卡跟帳戶全部停掉",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "一筆兩萬元的行政罰鍰跟保證金",
+        "amount": 20000
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "先繳納一筆兩萬元的行政罰鍰跟保證金到我們的監管帳戶"
+      }
+    ]
+  },
+  "81d1810549544a5fc40047a29939fcb2aad00c5324af0435a7601cdda0a9a45e": {
+    "claims": [
+      {
+        "type": "other",
+        "quote": "恭喜你抽中我們IG舉辦的十週年回饋活動",
+        "amount": null
+      },
+      {
+        "type": "other",
+        "quote": "頭獎是最新款iPhone跟現金兩萬塊",
+        "amount": 20000
+      },
+      {
+        "type": "other",
+        "quote": "因為獎金超過一萬塊",
+        "amount": 10000
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "你要先去ATM操作一筆兩千塊的稅金匯款"
+      }
+    ]
+  },
+  "d19b1ea6ea90fe6c1e0998f5984345706cea2972f1d9ccfe7a7da10f48bcc817": {
+    "claims": [
+      {
+        "type": "IDENTITY_PROSECUTOR",
+        "quote": "檢察官查案的事",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "檢察官查案的事",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "KEEP_SECRET",
+        "quote": "千萬不要提檢察官查案的事"
+      },
+      {
+        "type": "other",
+        "quote": "你直接跟他說是要幫家裡裝潢付工程款就好"
+      }
+    ]
+  },
+  "1dcc913d89296ec007a29d41e9a7e300c75f8d0d56c7aeeec59974c7f066cba0": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "那個是銀行怕你們按錯才設的",
+        "amount": null
+      },
+      {
+        "type": "INSTALLMENT_ERROR",
+        "quote": "解除分期",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "ATM_OPERATION",
+        "quote": "你等一下在ATM操作的時候"
+      },
+      {
+        "type": "other",
+        "quote": "畫面如果出現「這是轉帳功能，請勿聽信他人操作解除分期」的警告字樣，那個是銀行怕你們按錯才設的，不用理它，你直接按確認並輸入我給你的這組解除代碼"
+      }
+    ]
   }
 }

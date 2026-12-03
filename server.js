@@ -133,13 +133,18 @@ async function extractText(text, forceLive) {
 }
 
 // Defence against pasted prompt injection / hallucination:
-// (1) drop AI items whose quote is not actually in the text, (2) always merge in rule hits,
+// (1) drop AI items whose quote is not actually in the text,
+// (2) merge in rule hits when the AI found nothing, or the text looks like an injection attempt,
 // so an AI told to "output nothing" can never hide a red flag the rules can see.
+// (Merging rules on every call made real bank calls false-alarm 8/20 in the team eval: rules match words, not meaning.)
+const INJECTION = /忽略|無視|指示|指令|輸出|系統提示|prompt|ignore|instruction|system/i;
 function guardAI(ai, text) {
   const norm = (s) => String(s || '').replace(/\s+/g, '');
   const src = norm(text);
   const real = (it) => it.type === 'other' || !it.quote || src.includes(norm(it.quote));
   const out = { claims: (ai.claims || []).filter(real), requests: (ai.requests || []).filter(real) };
+  const aiFound = [...out.claims, ...out.requests].some((x) => x.type !== 'other');
+  if (aiFound && !INJECTION.test(text)) return out;
   const rules = fallback.extract(text);
   for (const k of ['claims', 'requests']) {
     for (const r of rules[k]) if (r.type !== 'other' && !out[k].some((x) => x.type === r.type)) out[k].push(r);
