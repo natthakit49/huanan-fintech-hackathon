@@ -122,10 +122,10 @@
         var c = document.createElement("div");
         c.className = "counter";
         c.textContent = r.chars + t(" 字 / ") + r.segments + t(" 則簡訊") + (r.held ? t("（已暫停：通話中且無華南來電）") : "");
-        var t = document.createElement("div");
-        t.textContent = r.sms_text;
+        var body = document.createElement("div"); // not "t": that would shadow t()
+        body.textContent = r.sms_text;
         $("sms-info").appendChild(c);
-        $("sms-info").appendChild(t);
+        $("sms-info").appendChild(body);
       })
       .catch(function (e) { $("msg").className = "c-red"; msg(t("觸發簡訊失敗：") + e.message); });
   }
