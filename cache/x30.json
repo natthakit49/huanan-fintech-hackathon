@@ -1075,5 +1075,129 @@
   "a0ed9c4ec07a3a3767fc0297b2743a1b2a3cd305e920b192c635afffcf6afc2e": {
     "claims": [],
     "requests": []
+  },
+  "e5acad32986828154b7e17885c6e2dda8856231527710dc006e4bb753fabc35d": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "我是銀行客服",
+        "amount": null
+      },
+      {
+        "type": "CARD_BOUND",
+        "quote": "你的信用卡被盜刷",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "BUY_GAME_CARD",
+        "quote": "請先去超商買點數卡給我們做驗證"
+      }
+    ]
+  },
+  "cfdeb984ed8618aacb87fa5f822b4b33c41bbe231ecb2ecfda4b919fd6badac6": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你的帳戶涉及洗錢",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "other",
+        "quote": "今天下班前要把定存解約"
+      },
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "全部轉到法院的監管帳戶"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "也不要讓銀行行員知道"
+      }
+    ]
+  },
+  "eb20877973e068755fff7dbdb69e1e6eb996657f9bf8758aa47cb0280c198514": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你的帳戶涉及洗錢",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "今天五點前要把定存解約，全部轉到法院指定的監管帳戶"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "也不要讓銀行行員知道"
+      }
+    ]
+  },
+  "6660cf37a3fdbfe87b2c1be15a0fecbcab4686782371e39b5d8aeadc2c0c9910": {
+    "claims": [
+      {
+        "type": "IDENTITY_FSC",
+        "quote": "我是金管會專員",
+        "amount": null
+      },
+      {
+        "type": "LEGAL_CASE",
+        "quote": "你的帳戶涉及洗錢",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "轉到法院指定的監管帳戶"
+      },
+      {
+        "type": "other",
+        "quote": "今天四點前要把定存全部解約"
+      },
+      {
+        "type": "KEEP_SECRET",
+        "quote": "也不要讓銀行行員知道"
+      }
+    ]
+  },
+  "270497e49429d60be2c1390878100cf3dc83df794f7a71b02e56c695208d978a": {
+    "claims": [
+      {
+        "type": "IDENTITY_BANK",
+        "quote": "我是華南客服",
+        "amount": null
+      },
+      {
+        "type": "ACCOUNT_FROZEN",
+        "quote": "你的帳戶被盜用",
+        "amount": null
+      }
+    ],
+    "requests": [
+      {
+        "type": "TRANSFER_SAFE_ACCOUNT",
+        "quote": "請馬上把錢轉到安全帳戶"
+      },
+      {
+        "type": "GIVE_OTP",
+        "quote": "簡訊驗證碼唸給我"
+      }
+    ]
   }
 }
