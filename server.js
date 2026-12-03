@@ -132,8 +132,8 @@ async function extractText(text, forceLive) {
 }
 
 const BADGE = {
-  zh: { ai: (ms) => `AI 擷取 · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · 快取', rules: () => '規則備援', buttons: () => '按鈕' },
-  en: { ai: (ms) => `AI extracted · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · cached', rules: () => 'Rule fallback', buttons: () => 'Buttons' },
+  zh: { ai: (ms) => `AI 擷取 · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · 快取', rules: () => '規則備援', buttons: () => '依您點選 · 未使用 AI' },
+  en: { ai: (ms) => `AI extracted · ${(ms / 1000).toFixed(1)}s`, cache: () => 'AI · cached', rules: () => 'Rule fallback', buttons: () => 'From your taps · no AI' },
 };
 
 app.post('/api/x30', async (req, res) => {
@@ -147,7 +147,10 @@ app.post('/api/x30', async (req, res) => {
     const rows = [];
     for (const b of picked) {
       const ex = { claims: (b.claims || []).map((type) => ({ type, quote: b.label })), requests: (b.requests || []).map((type) => ({ type, quote: b.label })) };
-      rows.push(...judge(cid, ex, () => (lang === 'en' ? b.said_en : b.said), lang));
+      rows.push(...judge(cid, ex, (item) => {
+        const p = b.said_by_type && b.said_by_type[item.type]; // one button can yield a claim row and a request row
+        return p ? p[lang === 'en' ? 1 : 0] : (lang === 'en' ? b.said_en : b.said);
+      }, lang));
     }
     return res.json({ rows: dedupe(rows), source: 'buttons', badge: BADGE[lang].buttons(), ms: 0 });
   }

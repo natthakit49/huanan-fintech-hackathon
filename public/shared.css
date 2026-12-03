@@ -85,7 +85,8 @@ body {
   outline: 1px solid currentColor;
   outline-offset: 1px;
 }
-.truth-table tr.CONTRADICTED .stamp, .truth-table tr.RED_FLAG .stamp { color: var(--red); }
+/* mismatch / danger: solid seal so it reads on a projector; gray and green stay outlined */
+.truth-table tr.CONTRADICTED .stamp, .truth-table tr.RED_FLAG .stamp { color: #fff; background: var(--red); border-color: var(--red); outline-color: var(--red); }
 .truth-table tr.UNVERIFIABLE .stamp { color: var(--gray); }
 .truth-table tr.CONFIRMED .stamp { color: var(--green); }
 

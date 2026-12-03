@@ -56,6 +56,8 @@
     '如果是您本人要操作，請掛斷後打給華南解除。': 'If this really is you, hang up and call Hua Nan to release it.',
     '模擬資料': 'Simulated data',
     '早安': 'Good morning', '午安': 'Good afternoon', '晚安': 'Good evening', '，陳阿嬤': ', Mrs. Chen',
+    '和華南的紀錄相符。': "Matches Hua Nan's records.",
+    '這筆交易已暫停 30 分鐘，您不用做任何事。': "This transaction is on hold for 30 minutes. You don't need to do anything.",
     '存款總額': 'Total deposits', '臺幣活期': 'NTD savings', '查看詳情': 'Details'
   };
   function t(zh) { return lang === 'en' && EN[zh] != null ? EN[zh] : zh; }
@@ -285,7 +287,13 @@
         el('td', {}, [el('span', { class: 'stamp', text: r.label || '' })])
       ]);
     });
+    var bad = (card.rows || []).filter(function (r) { return r.verdict === 'CONTRADICTED' || r.verdict === 'RED_FLAG'; }).length;
+    var allOk = card.rows && card.rows.length && card.rows.every(function (r) { return r.verdict === 'CONFIRMED'; });
+    var summary = bad
+      ? el('div', { class: 'truth-summary bad', text: lang === 'en' ? bad + ' of ' + card.rows.length + " don't match Hua Nan's records or are dangerous. Hang up." : '有 ' + bad + ' 項和華南紀錄不符或很危險，請掛斷。' })
+      : allOk ? el('div', { class: 'truth-summary ok', text: t('和華南的紀錄相符。') }) : null;
     return el('div', { class: 'truth-card' }, [
+      summary,
       el('table', { class: 'truth-table' }, [
         el('thead', {}, [el('tr', {}, [
           el('th', { text: t('他說') }), el('th', { text: t('華南看到') }), el('th', { text: t('結果') })
@@ -433,6 +441,7 @@
       el('div', { class: 'sms-from', text: t('簡訊') }),
       el('div', { class: 'sms-text', text: sms.sms_text }),
       sms.app_text ? el('div', { class: 'sms-app', text: en(sms, 'app_text') }) : null,
+      server.hold ? el('div', { class: 'sms-hold', text: t('這筆交易已暫停 30 分鐘，您不用做任何事。') }) : null,
       el('button', { class: 'btn btn-light', type: 'button', text: t('關閉'),
         onclick: function () { smsShown = false; lastKey = ''; render(); } })
     ]);
