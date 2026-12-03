@@ -435,7 +435,7 @@
     smsFresh = false;
     return el('div', { class: cls, id: 'sms-banner', role: 'alert' }, [
       el('span', { class: 'sim-tag', text: t('模擬簡訊') }),
-      el('div', { class: 'sms-from', text: t('簡訊') }),
+      el('div', { class: 'sms-from', text: '68008 · ' + t('簡訊') }), // Hua Nan's real SMS short code since Aug 2025
       el('div', { class: 'sms-text', text: sms.sms_text }),
       sms.app_text ? el('div', { class: 'sms-app', text: en(sms, 'app_text') }) : null,
       server.hold ? el('div', { class: 'sms-hold', text: t('這筆交易已暫停 30 分鐘，您不用做任何事。') }) : null,
