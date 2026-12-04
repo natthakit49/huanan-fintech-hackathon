@@ -58,7 +58,7 @@
     '確認碼': 'Confirmation code',
     '確認碼要由對方唸給您聽。您不用唸任何號碼給任何人。': 'He reads the code to you. You never read any number to anyone.',
     '他唸不出來？直接掛斷。': 'He can\u2019t say it? Hang up.',
-    '有疑問？掛斷，打給華南確認': 'Not sure? Hang up and call Hua Nan',
+    '還是不放心？掛斷，自己撥華南官方客服': 'Still unsure? Hang up and dial Hua Nan’s official number yourself', '先掛斷這通，再撥卡片背面的官方客服電話（模擬）': 'Hang up this call first, then dial the official number on the back of your card (simulated)',
     '模擬簡訊': 'Simulated SMS', '簡訊': 'SMS', '關閉': 'Close', '這項操作': 'this action',
     '這筆「': 'This \u201c', '」已暫停 30 分鐘。': '\u201d is on hold for 30 minutes.',
     '因為您正在通話中，而華南沒有人在跟您通話。': 'Because you are on a call, and nobody from Hua Nan is calling you.',
@@ -473,8 +473,8 @@
       el('p', { text: t('他唸不出來？直接掛斷。') }),
       el('div', { class: 'spacer' }),
       dialMsg ? el('div', { class: 'dial', text: dialMsg }) : null,
-      el('button', { class: 'btn btn-outline-white', id: 'btn-green-hangup', type: 'button', text: t('有疑問？掛斷，打給華南確認'),
-        onclick: function () { simDial(t('撥打華南客服（模擬）')); } })
+      el('button', { class: 'btn btn-outline-white', id: 'btn-green-hangup', type: 'button', text: t('還是不放心？掛斷，自己撥華南官方客服'),
+        onclick: function () { simDial(t('先掛斷這通，再撥卡片背面的官方客服電話（模擬）')); } })
     ]);
   }
 
