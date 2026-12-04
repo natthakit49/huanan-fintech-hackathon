@@ -22,12 +22,61 @@
     transform: translate(-50%, -50%) scale(var(--phone-scale, 1));
   }
   #app { width: 390px; height: 844px; border-radius: 30px; display: block; }
+
+  /* Phone home screen (launcher): tap the 華南 icon to open the app; the home bar goes back. Demo-only. */
+  .launcher { position: absolute; left: 10px; top: 10px; width: 390px; height: 844px; border-radius: 30px; overflow: hidden; z-index: 5;
+    background: linear-gradient(160deg, #2b2a5e 0%, #504f99 45%, #8f8ccf 100%); color: #fff; font-family: inherit;
+    transition: opacity .28s cubic-bezier(.22,1,.36,1), transform .28s cubic-bezier(.22,1,.36,1); }
+  .launcher.closed { opacity: 0; transform: scale(1.08); pointer-events: none; }
+  .lz-status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 0; font-size: 16px; font-weight: 600; }
+  .lz-clock { text-align: center; margin-top: 44px; }
+  .lz-clock .t { font-size: 72px; font-weight: 300; line-height: 1; letter-spacing: 1px; }
+  .lz-clock .d { font-size: 17px; margin-top: 8px; opacity: .85; }
+  .lz-call { margin: 22px auto 0; width: max-content; display: none; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: #2e7d32; font-size: 16px; font-weight: 600; }
+  .lz-call.on { display: flex; }
+  .lz-call::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: lzpulse 1.2s infinite; }
+  @keyframes lzpulse { 50% { opacity: .3; } }
+  .lz-grid { position: absolute; left: 0; right: 0; top: 330px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 26px; padding: 0 18px; }
+  .lz-app { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; background: none; border: 0; color: #fff; font-family: inherit; cursor: default; padding: 0; }
+  .lz-ico { width: 62px; height: 62px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .lz-app.hn { cursor: pointer; }
+  .lz-app.hn .lz-ico { background: #fff; color: #504f99; font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+  .lz-app.hn:active .lz-ico { transform: scale(.92); }
+  .lz-hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 170px; font-size: 14px; background: rgba(0,0,0,.28); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+  .lz-dock { position: absolute; left: 14px; right: 14px; bottom: 26px; height: 92px; border-radius: 28px; background: rgba(255,255,255,.22); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; justify-items: center; }
+  .homebar { position: absolute; left: 50%; bottom: 18px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: rgba(0,0,0,.45); z-index: 6; border: 0; padding: 0; cursor: pointer; }
+  .homebar::after { content: ""; position: absolute; inset: -12px -20px; }
+  .launcher:not(.closed) ~ .homebar { background: rgba(255,255,255,.8); }
 </style>
 </head>
 <body>
   <div class="stage">
     <div class="left"><iframe id="staff" src="staff.html" title="員工端"></iframe></div>
-    <div class="right" id="right"><div class="phone"><iframe id="app" src="app.html" title="手機 App" width="390" height="844"></iframe></div></div>
+    <div class="right" id="right"><div class="phone"><iframe id="app" src="app.html" title="手機 App" width="390" height="844"></iframe>
+      <div class="launcher" id="launcher">
+        <div class="lz-status"><span id="lzTimeSmall">14:30</span><span>5G ▮▮▮</span></div>
+        <div class="lz-clock"><div class="t" id="lzTime">14:30</div><div class="d" id="lzDate"></div></div>
+        <div class="lz-call" id="lzCall">通話中</div>
+        <div class="lz-grid">
+          <div class="lz-app"><div class="lz-ico" style="background:#34c759"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>電話</div>
+          <div class="lz-app"><div class="lz-ico" style="background:#30b0c7"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></div>訊息</div>
+          <div class="lz-app"><div class="lz-ico" style="background:#ff9500"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="13" r="4"/><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="2"/></svg></div>相機</div>
+          <button class="lz-app hn" id="openHn" type="button" aria-label="開啟華南銀行 App"><div class="lz-ico">華南</div>華南銀行</button>
+          <div class="lz-app"><div class="lz-ico" style="background:#ff3b30"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><rect x="4" y="5" width="16" height="15" rx="2"/><rect x="4" y="5" width="16" height="4" fill="#b71c1c"/></svg></div>行事曆</div>
+          <div class="lz-app"><div class="lz-ico" style="background:#5856d6"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div>時鐘</div>
+          <div class="lz-app"><div class="lz-ico" style="background:#8e8e93"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>設定</div>
+          <div class="lz-app"><div class="lz-ico" style="background:#007aff"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>瀏覽器</div>
+        </div>
+        <div class="lz-hint">模擬手機桌面・點「華南銀行」開啟 App</div>
+        <div class="lz-dock">
+          <div class="lz-ico" style="background:#34c759"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+          <div class="lz-ico" style="background:#30b0c7"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg></div>
+          <div class="lz-ico" style="background:#007aff"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+          <div class="lz-ico" style="background:#ff9500"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="13" r="4"/></svg></div>
+        </div>
+      </div>
+      <button class="homebar" id="homeBar" type="button" aria-label="回到手機桌面"></button>
+    </div></div>
   </div>
 <script>
   (function () {
@@ -38,6 +87,30 @@
     }
     window.addEventListener('resize', fit);
     fit();
+
+    // Phone home screen: open / close the 華南 app (demo-only, client side).
+    var launcher = document.getElementById('launcher');
+    document.getElementById('openHn').addEventListener('click', function () { launcher.classList.add('closed'); });
+    document.getElementById('homeBar').addEventListener('click', function () { launcher.classList.remove('closed'); });
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var d = new Date(), hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+      document.getElementById('lzTime').textContent = hm;
+      document.getElementById('lzTimeSmall').textContent = hm;
+      document.getElementById('lzDate').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 星期' + '日一二三四五六'.charAt(d.getDay());
+    }
+    tick(); setInterval(tick, 10000);
+    // Green call pill on the home screen while the (simulated) phone is in a call.
+    var callStart = 0, lzCall = document.getElementById('lzCall');
+    function poll() {
+      fetch('/api/app/state?customer_id=C001').then(function (r) { return r.json(); }).then(function (s) {
+        if (s.in_call && !callStart) callStart = Date.now();
+        if (!s.in_call) callStart = 0;
+        lzCall.classList.toggle('on', !!s.in_call);
+        if (s.in_call) { var sec = Math.floor((Date.now() - callStart) / 1000); lzCall.textContent = '通話中 ' + pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+      }).catch(function () {});
+    }
+    poll(); setInterval(poll, 1000);
   })();
 </script>
 </body>

@@ -9,7 +9,7 @@
 
   var root = document.getElementById('screen');
   var server = { screen: 'NONE', in_call: false }; // last server state
-  var override = null;      // local screen forced by 「華南有打給我嗎？」 (only 'GRAY' or 'RED'; never GREEN)
+  var override = null;      // local screen forced by 「有人自稱華南打給您？」 (only 'GRAY' or 'RED'; never GREEN)
   var dialMsg = '';         // simulated dial notice
   var lastKey = '';         // avoid re-rendering identical state (keeps focus/clicks stable)
   var toggleBusy = false;
@@ -25,7 +25,7 @@
   var EN = {
     '華南行動銀行': 'Hua Nan Mobile Banking', '帳戶總覽': 'Accounts', '活期存款餘額': 'Savings balance',
     '轉帳': 'Transfer', '帳戶明細': 'Statements', '信用卡': 'Credit cards', '繳費': 'Pay bills',
-    '華南有打給我嗎？': 'Is Hua Nan calling me?',
+    '有人自稱華南打給您？': 'Someone says they’re Hua Nan?', '市話、LINE 或其他手機來電，點這裡確認': 'A call on a landline, LINE or another phone? Tap to check',
     '✖ 華南目前沒有人打給您。': '✖ Nobody from Hua Nan is calling you right now.',
     '華南的紀錄中，現在沒有任何專員在和您聯絡。': 'Hua Nan’s records show no officer contacting you right now.',
     '如果有人在電話中自稱華南，那不是華南。請直接掛斷。': 'If someone on the phone says they are Hua Nan, they are not. Hang up.',
@@ -179,7 +179,8 @@
             el('span', { class: 'link-more', text: t('查看詳情') })
           ])
         ]),
-        el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('華南有打給我嗎？'), onclick: askDidCall }),
+        el('button', { class: 'btn btn-primary', id: 'btn-did-call', type: 'button', text: t('有人自稱華南打給您？'), onclick: askDidCall }),
+        el('div', { style: 'text-align:center;font-size:16px;color:var(--muted);margin-top:8px', text: t('市話、LINE 或其他手機來電，點這裡確認') }),
         // the simulated "in a call" switch now lives on the staff console (not on the customer's screen)
         el('div', { class: 'footer-rule', style: 'margin-top:16px', text: t('華南打給您，App 一定先通知。沒通知，就掛斷回撥。') })
       ])
@@ -208,7 +209,7 @@
     ]);
   }
 
-  // ---------- 「華南有打給我嗎？」 answered "no" (not on a call, nobody at Hua Nan is calling) ----------
+  // ---------- 「有人自稱華南打給您？」 answered "no" (not on a call, nobody at Hua Nan is calling) ----------
   function noCallScreen() {
     return el('div', { class: 'full bg-red' }, [
       el('h1', { text: t('✖ 華南目前沒有人打給您。') }),

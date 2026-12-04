@@ -15,9 +15,9 @@ When a scammer pretends to be Hua Nan and tells the victim to open the Hua Nan a
 
 「騙子控制得了您的耳朵，控制不了銀行的真話。」 Scammers control your ears, not the bank's truth.
 
-![Red: no Hua Nan staff on the call · Truth card · SMS that says what the code does · Green: real Hua Nan call with code · "Is Hua Nan calling me?" answered](docs/screenshots/flow.png)
+![Red: no Hua Nan staff on the call · Truth card · SMS that says what the code does · Green: real Hua Nan call with code · "Someone says they’re Hua Nan?" answered](docs/screenshots/flow.png)
 
-Left to right: scam call → red appears by itself · two taps → truth card (what he said vs. Hua Nan records) · SMS says what the code does, transfer paused · real Hua Nan call → green with a code the officer reads aloud · 「華南有打給我嗎？」 → clear "no one from Hua Nan is calling you".
+Left to right: scam call → red appears by itself · two taps → truth card (what he said vs. Hua Nan records) · SMS says what the code does, transfer paused · real Hua Nan call → green with a code the officer reads aloud · 「有人自稱華南打給您？」 → clear "no one from Hua Nan is calling you".
 
 ## How it works
 - **We never listen to the call.** The app only knows two facts: the phone is in a call, and whether Hua Nan's own call system started a call to this customer.
@@ -25,11 +25,12 @@ Left to right: scam call → red appears by itself · two taps → truth card (w
 - **Green only when the bank called first.** A real bank call creates an active-call record (CTI); the app shows the officer, the purpose and a 2-digit code the officer reads aloud. A scammer outside the bank cannot make the app turn green.
 - **Truth card: AI reads, the bank decides.** The customer taps two buttons (no AI) or pastes what the caller said. Personal data (names, phone, ID and account numbers, OTP codes) is removed first. Claude Haiku on Amazon Bedrock maps the text to a fixed list of claim/request types; verdicts (不符 mismatch / 危險要求 dangerous request / 無法確認 can't verify / 相符 matches) come only from fixed lookups on the bank's own (mock) records. If AI is unavailable, rule-based matching takes over and says so (`規則備援`).
 - **SMS that says what the code does**, warning first, ≤70 characters (1 segment). While the customer is on a call with no Hua Nan staff, the risky action is paused for 30 minutes.
-- **「華南有打給我嗎？」 (Is Hua Nan calling me?)** One button on the home screen. If no Hua Nan staff is calling, it says so plainly; if a scheduled vendor might be calling, it shows **gray** (we can't vouch for vendors — call Hua Nan back). It never shows green.
+- **「有人自稱華南打給您？」 (Someone says they’re Hua Nan?)** One button on the home screen, for calls the app cannot see (landline, LINE, another phone). If no Hua Nan staff is calling, it says so plainly; if a scheduled vendor might be calling, it shows **gray** (we can't vouch for vendors — call Hua Nan back). It never shows green.
 
 | In this demo | In a real bank |
 |---|---|
 | 撥出 button on the console | CTI / dialer event |
+| phone home screen with the 華南 icon | the real phone OS |
 | CSS banner + polling | push via the existing app SDK |
 | 通話中 switch | OS call state (phone calls: iOS CallKit / Android phone state; LINE and VoIP calls still to be verified) |
 | SMS preview | bank SMS gateway, new templates |
